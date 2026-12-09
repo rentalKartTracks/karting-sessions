@@ -928,7 +928,13 @@
             "session_date": "2026-06-07",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": null,
+            "weather": {
+                "temp_max": 22.5,
+                "temp_min": 11.3,
+                "wind_kmh": 7.6,
+                "rain_mm": 1.4,
+                "condition": "Light drizzle"
+            },
             "fastest_lap": "01:07.241",
             "average_lap": "01:09.186",
             "fastest_lap_s": 67.241,
@@ -1132,13 +1138,7 @@
             "session_date": "2026-10-04",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": {
-                "temp_max": 14.9,
-                "temp_min": 9.7,
-                "wind_kmh": 13.2,
-                "rain_mm": 0.3,
-                "condition": "Light drizzle"
-            },
+            "weather": null,
             "fastest_lap": "00:44.849",
             "average_lap": "00:46.426",
             "fastest_lap_s": 44.849,
@@ -1734,7 +1734,13 @@
             "session_date": "2026-06-24",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": null,
+            "weather": {
+                "temp_max": 19.9,
+                "temp_min": 11.0,
+                "wind_kmh": 15.4,
+                "rain_mm": 2.9,
+                "condition": "Heavy drizzle"
+            },
             "fastest_lap": "00:22.451",
             "average_lap": "00:23.812",
             "fastest_lap_s": 22.451,
@@ -2147,13 +2153,7 @@
             "session_date": "2026-07-17",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": {
-                "temp_max": 26.4,
-                "temp_min": 15.8,
-                "wind_kmh": 13.9,
-                "rain_mm": 0.5,
-                "condition": "Light drizzle"
-            },
+            "weather": null,
             "fastest_lap": null,
             "average_lap": null,
             "fastest_lap_s": null,
@@ -2412,7 +2412,13 @@
             "session_date": "2026-04-10",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": null,
+            "weather": {
+                "temp_max": 9.9,
+                "temp_min": -1.5,
+                "wind_kmh": 16.0,
+                "rain_mm": 0.0,
+                "condition": "Overcast"
+            },
             "fastest_lap": "00:43.735",
             "average_lap": "00:44.643",
             "fastest_lap_s": 43.735,
@@ -3180,13 +3186,7 @@
             "session_date": "2026-08-21",
             "kart": "",
             "has_video": true,
-            "weather": {
-                "temp_max": 22.9,
-                "temp_min": 13.6,
-                "wind_kmh": 17.1,
-                "rain_mm": 0.6,
-                "condition": "Light drizzle"
-            },
+            "weather": null,
             "fastest_lap": "00:25.222",
             "average_lap": "00:25.943",
             "fastest_lap_s": 25.222,
@@ -3288,7 +3288,13 @@
             "session_date": "2026-04-01",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": null,
+            "weather": {
+                "temp_max": 13.1,
+                "temp_min": 3.1,
+                "wind_kmh": 17.1,
+                "rain_mm": 0.0,
+                "condition": "Overcast"
+            },
             "fastest_lap": "00:45.741",
             "average_lap": "76:15.064",
             "fastest_lap_s": 45.741,
@@ -3479,13 +3485,7 @@
             "session_date": "2026-04-18",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": {
-                "temp_max": 16.2,
-                "temp_min": 3.9,
-                "wind_kmh": 12.5,
-                "rain_mm": 0.0,
-                "condition": "Overcast"
-            },
+            "weather": null,
             "fastest_lap": "00:59.266",
             "average_lap": "01:00.849",
             "fastest_lap_s": 59.266,
@@ -3618,13 +3618,7 @@
             "session_date": "2026-04-30",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": {
-                "temp_max": 9.1,
-                "temp_min": -2.2,
-                "wind_kmh": 13.2,
-                "rain_mm": 0.3,
-                "condition": "Light drizzle"
-            },
+            "weather": null,
             "fastest_lap": "00:43.506",
             "average_lap": "00:44.052",
             "fastest_lap_s": 43.506,
@@ -3657,13 +3651,7 @@
             "session_date": "2026-03-29",
             "kart": "13 Ag",
             "has_video": true,
-            "weather": {
-                "temp_max": 16.6,
-                "temp_min": 0.9,
-                "wind_kmh": 12.8,
-                "rain_mm": 0.0,
-                "condition": "Overcast"
-            },
+            "weather": null,
             "fastest_lap": "01:00.941",
             "average_lap": "01:02.804",
             "fastest_lap_s": 60.941,
@@ -4071,7 +4059,13 @@
             "session_date": "2024-07-06",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": null,
+            "weather": {
+                "temp_max": 23.5,
+                "temp_min": 11.6,
+                "wind_kmh": 21.6,
+                "rain_mm": 0.1,
+                "condition": "Light drizzle"
+            },
             "fastest_lap": "01:08.110",
             "average_lap": "01:10.438",
             "fastest_lap_s": 68.11,
