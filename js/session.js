@@ -218,7 +218,8 @@ function switchMode(mode) {
 * Apply mode-specific styling and visibility
 */
 function applyMode(mode) {
-  document.body.className = mode + '-mode';
+  document.body.classList.remove('pc-mode', 'tv-mode');
+  document.body.classList.add(mode + '-mode');
 
   const videoSection = document.getElementById('video-section');
   const qrPanel = document.getElementById('qr-panel');

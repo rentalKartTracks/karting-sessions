@@ -543,7 +543,7 @@ function renderSessions() {
           </div>
           <div class="session-stat">
             <span class="stat-name">Fastest Lap</span>
-            <span class="stat-val" style="color:#0A84FF;font-weight:700;">${fastestTime}</span>
+            <span class="stat-val best-lap-value">${fastestTime}</span>
           </div>
           <div class="session-stat">
             <span class="stat-name">Average</span>

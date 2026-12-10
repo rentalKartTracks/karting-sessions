@@ -1,0 +1,289 @@
+/* HelmetCamHeroes: orbital white, ink and safety orange. */
+:root:has(.hch-interior) {
+  color-scheme: light;
+  --bg: #eeefeb;
+  --surface: #fafaf7;
+  --surface2: #e7e9e5;
+  --surface3: #dde1df;
+  --surface4: #d3d8d6;
+  --surface-0: var(--bg);
+  --surface-1: var(--surface);
+  --surface-2: var(--surface2);
+  --surface-3: var(--surface3);
+  --surface-4: var(--surface4);
+  --text: #191c20;
+  --text-primary: var(--text);
+  --muted: #50575e;
+  --muted-strong: #343a40;
+  --text-secondary: var(--muted);
+  --text-tertiary: var(--muted);
+  --text-disabled: #646d74;
+  --line: #a7ada9;
+  --dim: #646d74;
+  --accent: #ef692c;
+  --accent-bright: #9c340d;
+  --accent-soft: #ef692c20;
+  --gold: var(--accent-bright);
+  --gold-dim: var(--accent-soft);
+  --gold-glow: transparent;
+  --silver: #50575e;
+  --bronze: #81411b;
+  --green: #186140;
+  --blue: #185b83;
+  --purple: #6b4282;
+  --red: #a52825;
+  --warning: #90450f;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-display: var(--font-body);
+  --font-family: var(--font-body);
+  --font-condensed: var(--font-body);
+  background: var(--bg);
+}
+.hch-interior { color: var(--text); background: var(--bg); }
+.hch-interior .header-nav {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1px 22px;
+  padding-inline: max(20px, calc((100% - 1240px) / 2));
+  background: var(--bg);
+  border-bottom: 1px solid var(--text);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.hch-interior .header-nav .nav-brand {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin: 0 auto 0 0;
+  font: 800 17px/1.1 var(--font-body);
+  letter-spacing: -.035em;
+}
+.hch-nav-links { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.hch-interior .header-nav .nav-pill {
+  border-radius: 0;
+  font: 700 .8125rem/1.4 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.hch-interior .header-nav .nav-pill.active {
+  color: var(--text);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: inset 0 -3px var(--accent);
+}
+.hch-interior :focus-visible { outline: 3px solid var(--accent-bright); outline-offset: 3px; border-radius: 0; }
+.hch-interior .skip-link { background: var(--text); color: #fff; border-radius: 0; }
+.hch-interior .header-eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--muted-strong);
+  font: 700 .875rem/1.4 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.hch-interior .header-eyebrow::before {
+  content: ""; flex: 0 0 20px; height: 7px;
+  background: var(--accent);
+  transform: skewX(-15deg);
+}
+.hch-interior h1 {
+  color: var(--text);
+  font: 900 clamp(2.4rem, 6.5vw, 6rem)/.97 var(--font-body);
+  letter-spacing: -.065em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.hch-interior h1 span { color: var(--accent); }
+.hch-interior .site-footer { border-top-color: var(--text); }
+.hch-interior .site-footer a:hover { color: var(--accent-bright); }
+
+/* Session archive: keep the filters, sort order and data unchanged. */
+.archive-page .page-wrapper .header { margin: 0 0 24px; padding: 48px 0 20px; border-bottom: 1px solid var(--text); }
+.archive-page .page-wrapper h1 { margin: 16px 0 12px; }
+.archive-page .stats-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.archive-page .stat-card, .archive-page .controls, .archive-page .session-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 0;
+  box-shadow: none;
+}
+.archive-page .stat-card { border-top: 2px solid var(--text); }
+.archive-page :is(.stat-label,.stat-name,.session-date) {
+  font: 700 .875rem/1.35 var(--font-body);
+  letter-spacing: .055em;
+}
+.archive-page .filtered-stat-value, .archive-page .best-lap-value {
+  color: var(--accent-bright); font-variant-numeric: tabular-nums; font-weight: 800;
+}
+.archive-page :is(.filter-btn,.reset-btn,.pagination-btn,.view-btn,.edit-btn) {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 0;
+  font: 700 .875rem/1.4 var(--font-body);
+  letter-spacing: .025em;
+  min-height: 44px;
+}
+.archive-page :is(.filter-btn,.reset-btn,.pagination-btn,.view-btn,.edit-btn):hover { background: var(--surface2); transform: none; }
+.archive-page :is(.filter-btn.active,.view-btn) {
+  color: #fff; background: var(--text); border-color: var(--text); border-bottom: 3px solid var(--accent);
+}
+.archive-page :is(.filter-btn.active,.view-btn):hover { color: #fff; background: var(--muted-strong); }
+.archive-page .sessions-grid { gap: 12px; }
+.archive-page .session-card { padding: clamp(16px,2vw,24px); }
+.archive-page .session-card::before { background: var(--accent); }
+.archive-page .session-card:hover { background: var(--surface); transform: none; border-color: var(--text); }
+.archive-page .session-header { padding-right: 0; }
+.archive-page .driver-name { color: var(--text); font: 800 1.55rem/1.1 var(--font-body); letter-spacing: -.035em; }
+.archive-page .badge-container { position: static; flex-direction: row; flex-wrap: wrap; margin-block: 0 10px; }
+.archive-page .badge, .archive-page .trend-indicator { border-radius: 0; box-shadow: none; font-family: var(--font-body); letter-spacing: .015em; }
+.archive-page .pb-badge { background: var(--accent-soft); color: var(--accent-bright); animation: none; }
+.archive-page .track-pb-badge { background: var(--surface3); color: var(--text); }
+.archive-page .session-stat { gap: 10px; }
+.archive-page .stat-val { color: var(--text); text-align: right; font: 600 .875rem/1.4 var(--font-body); }
+.archive-page .best-lap-value { color: var(--accent-bright); font-weight: 800; }
+.archive-page .legend-content, .archive-page .legend-item { border-radius: 0; }
+.archive-page .legend-item { background: var(--surface2); }
+.archive-page .legend-text-title { color: var(--text); }
+.archive-page .info-button { border-radius: 0; background: var(--text); color: #fff; font: 700 14px var(--font-body); box-shadow: none; border: 1px solid var(--text); }
+
+/* Telemetry: light report outside, dark viewing surface where it helps the video and chart. */
+.telemetry-page { padding: 0; }
+.telemetry-page .container > .header { background: none; border-radius: 0; border: 0; border-bottom: 1px solid var(--text); padding: 42px 0 24px; box-shadow: none; }
+.telemetry-page .header .driver-name { margin-block: 14px 12px; }
+.telemetry-page :is(.mode-switcher,.mode-btn,.stat-card,.video-permission,.comparison-section,.comparison-input,.btn,.footer) {
+  border-radius: 0;
+  box-shadow: none;
+}
+.telemetry-page .mode-btn.active { color: #fff; background: var(--text); border-bottom: 2px solid var(--accent); }
+.telemetry-page .stat-card { background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--text); }
+.telemetry-page .stat-card .stat-label { font: 700 .875rem/1.35 var(--font-body); letter-spacing: .06em; }
+.telemetry-page .stat-value, .telemetry-page .fastest-time { font-variant-numeric: tabular-nums; }
+.telemetry-page .video-permission button, .telemetry-page .btn-primary { background: var(--text); color: #fff; border-bottom: 2px solid var(--accent); }
+.telemetry-page .btn-primary:hover { background: var(--muted-strong); }
+.telemetry-page .consistency-good { color: var(--green); }
+.telemetry-page :is(.video-stage,.chart-container,.qr-section) {
+  color-scheme: dark;
+  --surface: #191c20;
+  --surface2: #222830;
+  --surface3: #29323b;
+  --surface4: #303b44;
+  --surface-1: var(--surface);
+  --surface-2: var(--surface2);
+  --surface-3: var(--surface3);
+  --surface-4: var(--surface4);
+  --text: #fafaf7;
+  --text-primary: var(--text);
+  --muted: #c1c8cc;
+  --text-secondary: var(--muted);
+  --line: #47515a;
+  --gold: #ff9a67;
+  --gold-dim: #ef692c25;
+  --green: #79e1ad;
+  --red: #ff8e86;
+  --blue: #8bc7ed;
+  color: var(--text);
+  border-radius: 0;
+}
+.telemetry-page .chart-title { font-family: var(--font-body); font-weight: 750; letter-spacing: .035em; }
+
+/* Championship: prioritize season selection and times rather than decoration. */
+.championship-page :is(.topbar,.year-switcher-bar,.champ-wrap) {
+  width: min(1240px,calc(100% - 40px)); margin-inline: auto;
+}
+.championship-page .topbar {
+  position: static; display: block; height: auto; padding: 48px 0 22px;
+  background: none; border-bottom: 1px solid var(--text);
+}
+.championship-page .topbar-title { margin: 15px 0 0; }
+.championship-page .year-switcher-bar { padding: 10px 0; background: transparent; }
+.championship-page .year-switcher { flex-wrap: wrap; gap: 6px; }
+.championship-page .year-btn {
+  border: 1px solid var(--line); border-bottom: 3px solid var(--line);
+  min-height: 44px; padding-inline: 16px; background: var(--surface);
+  font: 750 1rem/1.4 var(--font-body); color: var(--text);
+}
+.championship-page .year-btn:hover { background: var(--surface2); color: var(--text); }
+.championship-page .year-btn.active { background: var(--text); color: #fff; border-color: var(--text); border-bottom-color: var(--accent); }
+.championship-page .champ-wrap { padding: 28px 0 40px; }
+.championship-page .header, .championship-page .rule-note { text-align: left; }
+.championship-page .status-bar { justify-content: flex-start; }
+.championship-page .season-pill { color: var(--accent-bright); background: var(--accent-soft); border-radius: 0; font: 700 .875rem/1.4 var(--font-body); }
+.championship-page h2.champ-title { color: var(--text); font: 800 clamp(1.7rem,4vw,2.7rem)/1.08 var(--font-body); text-transform: none; }
+.championship-page :is(.subtitle,.rule-note,.pace-val,.upcoming-sub,.champ-footer) { color: var(--muted); font: 400 .875rem/1.5 var(--font-body); }
+.championship-page .status-chip { border-radius: 0; font: 700 .875rem/1.4 var(--font-body); }
+.championship-page .status-done { color: var(--green); border-color: #9ab8a6; }
+.championship-page .status-next { color: var(--accent-bright); border-color: #dba382; }
+.championship-page .status-pend { color: var(--muted); background: var(--surface2); border-color: var(--line); }
+.championship-page .dot-next { animation: none; background: var(--accent-bright); }
+.championship-page .upcoming-placeholder { background: var(--surface); border: 1px solid var(--line); }
+.championship-page .upcoming-title { color: var(--text); }
+.championship-page .upcoming-badge { color: var(--accent-bright); border-color: var(--line); border-radius: 0; }
+.championship-page .table-scroll { background: var(--surface); border: 1px solid var(--text); }
+.championship-page table { font-variant-numeric: tabular-nums; }
+.championship-page thead { background: var(--surface2); }
+.championship-page thead tr.thead-group th { padding-top: 10px; }
+.championship-page thead :is(tr.thead-group,tr.thead-sub) th { color: var(--muted-strong); border-color: var(--line); }
+.championship-page thead tr.thead-group th.th-results-label { color: var(--accent-bright); border-color: var(--accent-bright); }
+.championship-page :is(td.driver,td.ses) { color: var(--text); }
+.championship-page :is(td.total,tbody tr:first-child td.driver) { color: var(--accent-bright); }
+.championship-page :is(td.total.pending,td.ses.pending,td.gap-leader,td.interval) { color: var(--muted); }
+.championship-page .px { background: var(--surface2); color: var(--muted); border-color: var(--line); }
+.championship-page .pos-badge, .championship-page .leader-badge { border-radius: 0; }
+.championship-page .leader-badge { background: var(--accent-soft); color: var(--accent-bright); border-color: #dba382; }
+.championship-page .pace-bg { background: var(--surface3); }
+.championship-page .pace-fill { background: var(--accent-bright); }
+
+/* Reading page: quicker access to the existing policy, unchanged wording. */
+.hch-interior.reading-page main { width: min(780px,calc(100% - 40px)); padding-top: 48px; }
+.hch-interior.reading-page h1 { margin: 16px 0 20px; }
+.reading-jumps { display: flex; flex-wrap: wrap; gap: 0 18px; border-block: 1px solid var(--line); padding-block: 4px; }
+.hch-interior .reading-jumps a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; font-weight: 700; }
+.hch-interior.reading-page h2 { border-top: 1px solid var(--line); padding-top: 14px; letter-spacing: -.03em; }
+.hch-interior.reading-page :is(p,li) { line-height: 1.65; }
+.hch-interior.reading-page a:not(.nav-pill):not(.nav-brand):not(.skip-link) { color: var(--accent-bright); text-underline-offset: .2em; }
+.hch-interior .legal-pending { border-radius: 0; border-left: 4px solid var(--accent); }
+
+@media (max-width: 680px) {
+  .hch-interior .header-nav { padding: 6px 16px; }
+  .hch-interior .header-nav .nav-brand { flex-basis: 100%; min-height: 44px; }
+  .hch-interior .header-nav .nav-pill { font-size: .75rem; min-height: 44px; padding: 6px 7px; }
+  .hch-interior .header-nav .nav-pill:first-child { padding-left: 3px; }
+  .archive-page .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive-page .page-wrapper .header, .championship-page .topbar,
+  .telemetry-page .container > .header, .hch-interior.reading-page main { padding-top: 28px; }
+  .championship-page :is(.topbar,.year-switcher-bar,.champ-wrap),
+  .telemetry-page .container { width: calc(100% - 32px); }
+  .telemetry-page .header-content { flex-wrap: wrap; }
+  .telemetry-page .header-info { flex-basis: 100%; }
+}
+
+/* These views should be ready to read as soon as the records render. */
+.hch-interior .header-nav,
+.archive-page :is(.header-eyebrow,.header h1,.header-sub,.stats-strip,.controls,.sessions-grid),
+.championship-page tbody tr {
+  opacity: 1;
+  animation: none;
+  transform: none;
+}
+.hch-interior .header-nav, .hch-interior .header-nav * { box-sizing: border-box; }
+.hch-interior .header-nav .nav-brand img { display: block; flex-shrink: 0; }
+.telemetry-page .header-content { padding: 0; }
+.telemetry-page .session-meta { color: var(--muted); font: 600 .875rem/1.5 var(--font-body); }
+.telemetry-page .fastest-time { color: var(--accent-bright); }
+.telemetry-page .stat-label { color: var(--muted); }
+.telemetry-page .stats-grid { gap: 10px; }
+.telemetry-page .chart-container { background: var(--surface); }
+.telemetry-page .video-toolbar { border-radius: 0; }
+.championship-page tr.incomplete td { opacity: 1; }
+.hch-interior .header-nav .nav-brand { order: 0; }
+.hch-interior .hch-nav-links { order: 1; }
+.archive-page .controls :is(input, select), .telemetry-page .video-permission button { border-radius: 0; }
+.telemetry-page .stats-grid { border-radius: 0; }
+.championship-page .table-hint { display: none; }
+@media (max-width: 860px) {
+  .championship-page .table-hint {
+    display: block; margin: 0 0 8px; color: var(--muted);
+    font-size: .875rem;
+  }
+}

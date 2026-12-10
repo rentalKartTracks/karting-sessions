@@ -1039,8 +1039,8 @@
   <link rel="stylesheet" href="css/site.min.css">
 
   <!-- Favicon / theme / PWA -->
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#07070d">
+  <link rel="icon" href="assets/hch-favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#eeefeb">
   <link rel="manifest" href="site.webmanifest">
   <link rel="canonical" href="https://helmetcamheroes.com/sessions.html">
   <!-- Open Graph / Twitter -->
@@ -1055,20 +1055,32 @@
   <meta name="twitter:description" content="Karting session telemetry: lap times, personal bests, track maps and championship standings.">
   <meta name="twitter:image" content="https://helmetcamheroes.com/og-image.png">
   <link rel="stylesheet" href="css/brand.css?v=20261121">
+  <link rel="stylesheet" href="css/hch-interior.css?v=1">
 </head>
 
-<body class="has-fixed-nav">
+<body class="hch-interior archive-page has-fixed-nav">
 
   <a class="skip-link" href="#main-content">Skip to content</a>
-<nav class="header-nav" aria-label="Site navigation"></nav>
+<header class="header-nav">
+  <a class="nav-brand" href="index.html" aria-label="HelmetCamHeroes home">
+    <img src="assets/hch-mark.svg" width="64" height="32" alt="">
+    <span>HelmetCamHeroes</span>
+  </a>
+  <nav class="hch-nav-links" aria-label="Site navigation">
+    <a class="nav-pill" href="index.html">Home</a>
+    <a class="nav-pill active" href="sessions.html" aria-current="page">Sessions</a>
+    <a class="nav-pill" href="championship.html">Championship</a>
+    <a class="nav-pill" href="about.html">About</a>
+  </nav>
+</header>
 
   <main class="page-wrapper" id="main-content" tabindex="-1">
 
     <!-- HEADER -->
     <div class="header">
       <div class="header-glow"></div>
-      <div class="header-eyebrow">HelmetCamHeroes</div>
-      <h1>Session <span>archive</span></h1>
+      <div class="header-eyebrow">HelmetCamHeroes / Race log</div>
+      <h1>Session archive<span>.</span></h1>
       <div class="header-sub">Find a ride, compare lap times, and watch the action.</div>
     </div>
 
@@ -1141,7 +1153,7 @@
   </main><!-- /page-wrapper -->
 
   <!-- INFO FAB -->
-  <button class="info-button" id="info-button" title="Show Legend & Info">ℹ️</button>
+  <button class="info-button" id="info-button" title="Show Legend & Info" aria-label="Show legend and information">Info</button>
 
   <!-- LEGEND OVERLAY -->
   <div class="legend-overlay" id="legend-overlay">
@@ -1204,9 +1216,9 @@
     </div>
   </div>
 
-  <script src="js/index.js?v=20261120"></script>
+  <script src="js/index.js?v=20261210"></script>
   <script src="js/nav.js?v=20261121"></script>
-<footer class="site-footer"><a class="footer-brand" href="index.html">HelmetCamHeroes</a><p>Rental karting from the driver’s seat.</p><nav aria-label="Footer"><a href="https://www.youtube.com/@HelmetCamHeroes">YouTube ↗</a><a href="about.html">About &amp; privacy</a><a href="#main-content">Back to top ↑</a></nav></footer>
+<footer class="site-footer"><a class="footer-brand" href="index.html">HelmetCamHeroes</a><p>Rental karting from the driver’s seat.</p><nav aria-label="Footer"><a href="https://www.youtube.com/@HelmetCamHeroes">YouTube</a><a href="about.html">About &amp; privacy</a><a href="#main-content">Back to top</a></nav></footer>
 <noscript><p class="site-footer">Enable JavaScript to load the interactive content. <a href="https://www.youtube.com/@HelmetCamHeroes">Watch HelmetCamHeroes on YouTube</a>.</p></noscript>
 </body>
 

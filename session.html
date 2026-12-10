@@ -16,8 +16,8 @@
   <link rel="stylesheet" href="css/site.min.css">
 
   <!-- Favicon / theme / PWA -->
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#07070d">
+  <link rel="icon" href="assets/hch-favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#eeefeb">
   <link rel="manifest" href="site.webmanifest">
   <link rel="canonical" href="https://helmetcamheroes.com/session.html">
   <!-- Open Graph / Twitter -->
@@ -32,13 +32,25 @@
   <meta name="twitter:description" content="View individual karting session telemetry, lap times, compare video feeds, and dive into driver performance.">
   <meta name="twitter:image" content="https://helmetcamheroes.com/og-image.png">
   <link rel="stylesheet" href="css/brand.css?v=20261121">
+  <link rel="stylesheet" href="css/hch-interior.css?v=1">
 </head>
 
-<body>
+<body class="hch-interior telemetry-page">
 
   <!-- ── FIXED TOP NAV ── -->
   <a class="skip-link" href="#main-content">Skip to content</a>
-<nav class="header-nav" aria-label="Site navigation"></nav>
+<header class="header-nav">
+  <a class="nav-brand" href="index.html" aria-label="HelmetCamHeroes home">
+    <img src="assets/hch-mark.svg" width="64" height="32" alt="">
+    <span>HelmetCamHeroes</span>
+  </a>
+  <nav class="hch-nav-links" aria-label="Site navigation">
+    <a class="nav-pill" href="index.html">Home</a>
+    <a class="nav-pill active" href="sessions.html" aria-current="location">Sessions</a>
+    <a class="nav-pill" href="championship.html">Championship</a>
+    <a class="nav-pill" href="about.html">About</a>
+  </nav>
+</header>
 
   <div class="container" id="main-content" tabindex="-1" role="main">
 
@@ -67,7 +79,7 @@
 
         <!-- Left: driver name + meta -->
         <div class="header-info">
-          <div class="header-eyebrow">Session Telemetry</div>
+          <div class="header-eyebrow">HelmetCamHeroes / Session telemetry</div>
           <h1 class="driver-name" id="driver">Loading…</h1>
           <div class="session-meta">
             <span class="session-meta-item" id="session-date">
@@ -311,9 +323,9 @@
     </div>
   </div>
 
-  <script src="js/session.js?v=20261121"></script>
+  <script src="js/session.js?v=20261210"></script>
   <script src="js/nav.js?v=20261121"></script>
-<footer class="site-footer"><a class="footer-brand" href="index.html">HelmetCamHeroes</a><p>Rental karting from the driver’s seat.</p><nav aria-label="Footer"><a href="https://www.youtube.com/@HelmetCamHeroes">YouTube ↗</a><a href="about.html">About &amp; privacy</a><a href="#main-content">Back to top ↑</a></nav></footer>
+<footer class="site-footer"><a class="footer-brand" href="index.html">HelmetCamHeroes</a><p>Rental karting from the driver’s seat.</p><nav aria-label="Footer"><a href="https://www.youtube.com/@HelmetCamHeroes">YouTube</a><a href="about.html">About &amp; privacy</a><a href="#main-content">Back to top</a></nav></footer>
 </body>
 
 </html>
