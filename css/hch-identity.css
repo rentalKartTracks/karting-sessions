@@ -241,3 +241,15 @@
   .home-page h1 { font-size: 2.5rem; }
   .home-page .header-nav .nav-pill { letter-spacing: 0; }
 }
+
+.home-page .field-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px 32px;
+  margin-top: clamp(24px, 5vw, 64px);
+  padding-top: 20px;
+  border-top: 1px solid var(--text);
+}
+.home-page .field-tools p:last-child { max-width: 56ch; color: var(--muted-strong); margin-bottom: 0; }

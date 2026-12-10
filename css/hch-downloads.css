@@ -1,0 +1,41 @@
+.downloads-page main {
+  width: min(1240px, calc(100% - 40px));
+  margin-inline: auto;
+}
+.download-header {
+  padding: clamp(26px, 6vw, 68px) 0 24px;
+  border-bottom: 1px solid var(--text);
+}
+.download-header h1 { margin: 14px 0 18px; }
+.download-header > p:last-child { max-width: 58ch; margin: 0; color: var(--muted-strong); }
+.download-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  gap: clamp(24px, 5vw, 70px);
+  align-items: start;
+  padding-top: 24px;
+}
+.download-layout h2 {
+  margin: 0 0 16px;
+  font: 800 clamp(1.55rem, 3vw, 2.45rem)/1.1 var(--font-body);
+  letter-spacing: -.045em;
+}
+.card-index { margin: 0 0 24px; }
+.card-index > div { padding: 14px 0; border-top: 1px solid var(--line); }
+.card-index > div:last-child { border-bottom: 1px solid var(--line); }
+.card-index dt { font-weight: 800; }
+.card-index dd { margin: 3px 0 0; color: var(--muted-strong); }
+.pdf-download {
+  display: inline-flex; align-items: center; min-height: 44px;
+  background: var(--text); color: #fff; padding: 8px 18px;
+  border-bottom: 3px solid var(--accent); text-decoration: none; font-weight: 750;
+}
+.pdf-download:hover { background: var(--muted-strong); }
+.print-note, .sheet-preview figcaption { color: var(--muted); font-size: .875rem; }
+.sheet-preview { margin: 0; }
+.sheet-preview img { box-sizing: border-box; display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.sheet-preview figcaption { margin-top: 8px; }
+@media (max-width: 700px) {
+  .downloads-page main { width: calc(100% - 32px); }
+  .download-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
