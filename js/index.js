@@ -63,9 +63,10 @@ function generateSparkline(session) {
 
 function getUrlParams() {
   const params = new URLSearchParams(window.location.search);
+  const track = params.get('track') || '';
   return {
     search: params.get('search') || '',
-    track: params.get('track') || '',
+    track: track === '☀️ PITSTOP' ? 'PITSTOP' : track,
     config: params.get('config') || '',
     driver: params.get('driver') || '',
     dateFilter: params.get('date') || 'all',
