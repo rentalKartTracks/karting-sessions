@@ -31,7 +31,7 @@ function render(label, title, meta, id, href) {
 function updatePreview() {
   el('thumbnail').src = previewsAllowed && currentVideoId
     ? 'https://i.ytimg.com/vi/' + currentVideoId + '/hqdefault.jpg'
-    : 'og-image.png';
+    : 'assets/hch-video-cover.svg';
 }
 
 function videoId(raw) {

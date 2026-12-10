@@ -6,16 +6,17 @@
   <title>HelmetCamHeroes — Rental kart tracks &amp; helmet-cam rides</title>
   <meta name="description" content="Explore our rental kart tracks and watch the latest helmet-cam ride.">
   <link rel="canonical" href="https://helmetcamheroes.com/">
-  <link rel="icon" href="favicon.svg">
+  <link rel="icon" href="assets/hch-favicon.svg">
   <meta property="og:title" content="Ride along with HelmetCamHeroes">
   <meta property="og:image" content="https://helmetcamheroes.com/og-image.png">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/ride.css?v=20261121">
   <script defer src="vendor/leaflet/leaflet.js"></script>
-  <script defer src="js/ride.js?v=20261121"></script>
+  <script defer src="js/ride.js?v=20261210"></script>
   <link rel="stylesheet" href="css/brand.css?v=20261121">
-<meta name="theme-color" content="#0d1117">
+  <link rel="stylesheet" href="css/hch-identity.css?v=1">
+  <meta name="theme-color" content="#eeefeb">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://helmetcamheroes.com/">
 <meta property="og:description" content="Explore rental kart tracks and watch our latest helmet-cam ride.">
@@ -23,13 +24,30 @@
 </head>
 <body class="home-page has-fixed-nav">
 <a class="skip-link" href="#main-content">Skip to content</a>
-<nav class="header-nav" aria-label="Site navigation"><a href="index.html">Home</a><a href="sessions.html">Sessions</a><a href="championship.html">Championship</a></nav>
+<header class="header-nav">
+  <a class="nav-brand" href="index.html" aria-label="HelmetCamHeroes home">
+    <img src="assets/hch-mark.svg" width="64" height="32" alt="">
+    <span>HelmetCamHeroes</span>
+  </a>
+  <nav class="home-nav-links" aria-label="Site navigation">
+    <a class="nav-pill active" href="index.html" aria-current="page">Home</a>
+    <a class="nav-pill" href="sessions.html">Sessions</a>
+    <a class="nav-pill" href="championship.html">Championship</a>
+    <a class="nav-pill" href="about.html">About</a>
+  </nav>
+</header>
 <main id="main-content" tabindex="-1">
-  <h1>Rental kart tracks<span>.</span></h1>
-  <p class="intro">Watch our latest helmet-cam ride or pick a track to see footage from that circuit.</p>
+  <section class="home-hero" aria-labelledby="home-title">
+    <p class="home-kicker"><span aria-hidden="true"></span> HelmetCamHeroes / Rental karting</p>
+    <h1 id="home-title">Race. Record.<br>Analyse<span>.</span></h1>
+    <div class="home-hero-details">
+      <p class="intro">Rental karting from the driver’s seat. Watch onboard footage, find your circuit and compare lap times.</p>
+      <a class="archive-cta" href="sessions.html">Browse race sessions</a>
+    </div>
+  </section>
   <div class="grid">
     <article id="ride" aria-live="polite">
-      <a id="cover" hidden aria-label="Watch featured video on YouTube"><img id="thumbnail" src="og-image.png" alt="" width="480" height="360" decoding="async"><span class="play" aria-hidden="true">▶</span></a>
+      <a id="cover" hidden aria-label="Watch featured video on YouTube"><img id="thumbnail" src="assets/hch-video-cover.svg" alt="" width="960" height="540" decoding="async"><span class="play" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 20 22"><path fill="currentColor" d="M1 0v22l19-11z"/></svg></span></a>
       <div class="detail">
         <p class="eyebrow" id="label">Latest on HelmetCamHeroes</p>
         <h2 id="title">Watch the latest upload</h2>
@@ -40,12 +58,13 @@
           <button id="stop-preview" type="button" hidden>Disable images and reload</button>
           <a href="about.html#privacy">Privacy details</a>
         </div>
-        <a id="watch" href="https://www.youtube.com/@HelmetCamHeroes">Watch on YouTube ↗</a>
-        <a id="archive" hidden>All sessions at this track →</a>
+        <a id="watch" href="https://www.youtube.com/@HelmetCamHeroes">Watch on YouTube</a>
+        <a id="archive" hidden>All sessions at this track</a>
         <button id="reset" hidden>Back to latest upload</button>
       </div>
     </article>
     <section class="map-panel" aria-label="Tracks we’ve driven">
+      <p class="circuit-kicker">Circuit explorer</p>
       <div class="map-controls">
         <label for="track">Track map</label>
         <select id="track"><option value="">All tracks</option></select>
@@ -58,13 +77,13 @@
       </div>
       <div id="map" aria-label="Interactive track map" hidden></div>
       <button id="stop-map" type="button" hidden>Disable map and reload</button>
-      <a id="view-ride" href="#ride" hidden>View selected track’s ride ↑</a>
+      <a id="view-ride" href="#ride" hidden>View selected track’s ride</a>
       <p id="map-status" hidden></p>
     </section>
   </div>
 
 </main>
-<footer class="site-footer"><a class="footer-brand" href="index.html">HelmetCamHeroes</a><p>Rental karting from the driver’s seat.</p><nav aria-label="Footer"><a href="https://www.youtube.com/@HelmetCamHeroes">YouTube ↗</a><a href="about.html">About &amp; privacy</a><a href="about.html#your-choices">Privacy choices</a><a href="#main-content">Back to top ↑</a></nav></footer>
+<footer class="site-footer"><a class="footer-brand" href="index.html">HelmetCamHeroes</a><p>Rental karting from the driver’s seat.</p><nav aria-label="Footer"><a href="https://www.youtube.com/@HelmetCamHeroes">YouTube</a><a href="about.html">About &amp; privacy</a><a href="about.html#your-choices">Privacy choices</a><a href="#main-content">Back to top</a></nav></footer>
 <script src="js/nav.js?v=20261121"></script>
 <noscript><p class="site-footer">Enable JavaScript to load the interactive content. <a href="https://www.youtube.com/@HelmetCamHeroes">Watch HelmetCamHeroes on YouTube</a>.</p></noscript>
 </body>

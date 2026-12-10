@@ -1,0 +1,243 @@
+/* HCH / IDENTITY SYSTEM — REV.01
+   Homepage pilot. Load AFTER css/brand.css in index.html.
+   No external assets, scripts or changes to consent behavior. */
+:root:has(body.home-page) {
+  color-scheme: light;
+  --bg: #eeefeb;
+  --surface: #fafaf7;
+  --surface-2: #e1e4e3;
+  --text: #191c20;
+  --text-primary: var(--text);
+  --muted: #50575e;
+  --muted-strong: #343a40;
+  --text-secondary: var(--muted);
+  --accent: #ef692c;
+  --accent-bright: #a63c0c;
+  --accent-soft: #ef692c1a;
+  --line: #9da4a7;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-display: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.home-page .header-nav {
+  background: var(--bg);
+  border-bottom: 1px solid var(--text);
+  flex-wrap: wrap;
+  box-shadow: none;
+}
+.home-page .header-nav .nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 900;
+  letter-spacing: -.05em;
+  font-size: clamp(18px, 2.4vw, 26px);
+}
+.home-page .header-nav .nav-brand::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  transform: skewX(-15deg);
+  flex-shrink: 0;
+}
+.home-page .header-nav .nav-pill {
+  border-radius: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.home-page .header-nav .nav-pill.active {
+  color: var(--text);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: inset 0 -3px var(--accent);
+}
+.home-page main { padding-block: 12px 0; }
+.home-page h1 {
+  margin: clamp(24px, 4vw, 56px) 0 14px;
+  font: 900 clamp(34px, 7vw, 88px)/.98 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -.065em;
+  overflow-wrap: anywhere;
+}
+.home-page h1 span { color: var(--accent); }
+.home-page .intro {
+  max-width: 70ch;
+  margin: 0 0 28px;
+  padding: 14px 0;
+  border-top: 1px solid var(--text);
+  color: var(--muted-strong);
+  font-size: 16px;
+}
+.home-page .grid { gap: clamp(16px, 2vw, 32px); }
+.home-page #ride, .home-page .map-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.home-page .detail { border-top: 3px solid var(--text); }
+.home-page .eyebrow, .home-page .map-controls label {
+  color: var(--muted-strong);
+  font: 700 11px/1.5 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.home-page .detail h2, .home-page .map-choice h2 {
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+}
+.home-page #meta, .home-page .external-choice { color: var(--muted-strong); }
+.home-page .map-controls { border-bottom: 1px solid var(--line); }
+.home-page select {
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  border-radius: 0;
+  min-height: 44px;
+  color: var(--text);
+}
+.home-page #map, .home-page #cover { background: var(--surface-2); }
+.home-page .play { color: #fff; background: #191c20e6; border-radius: 0; }
+.home-page #watch {
+  background: var(--text);
+  color: #fff;
+  border-radius: 0;
+  border-bottom: 3px solid var(--accent);
+  min-height: 44px;
+}
+.home-page #watch:hover { background: #343a40; }
+.home-page .external-choice button, .home-page #stop-map {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--muted);
+  border-radius: 0;
+}
+.home-page .external-choice button:hover, .home-page #stop-map:hover {
+  background: var(--surface-2);
+}
+.home-page button { color: var(--muted-strong); }
+.home-page a:focus-visible, .home-page button:focus-visible,
+.home-page select:focus-visible { outline: 3px solid #a63c0c; outline-offset: 3px; }
+.home-page .skip-link { background: var(--text); color: #fff; border-radius: 0; }
+.home-page .site-footer { border-top-color: var(--text); color: var(--muted); }
+.home-page .site-footer .footer-brand { font-weight: 900; letter-spacing: -.04em; }
+.home-page .site-footer a:hover { color: var(--accent-bright); }
+@media (max-width: 680px) {
+  .home-page .header-nav .nav-brand { flex-basis: 100%; }
+  .home-page .header-nav .nav-pill { font-size: 11px; padding-inline: 8px; }
+}
+
+/* The home page is the pilot for the shared HCH identity. */
+.home-page {
+  --ink: #191c20;
+  --paper: #eeefeb;
+  --safety: #ef692c;
+}
+.home-page .header-nav {
+  justify-content: space-between;
+  column-gap: 22px;
+  padding-inline: max(20px, calc((100% - 1240px) / 2));
+}
+.home-page .header-nav .nav-brand {
+  gap: 12px;
+  font: 800 17px/1.1 var(--font-display);
+  letter-spacing: -.035em;
+}
+.home-page .header-nav .nav-brand::after { content: none; }
+.home-nav-links { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.home-page .header-nav .nav-pill { font-size: .8125rem; }
+.home-page .home-hero { padding: clamp(32px, 6vw, 82px) 0 clamp(24px, 4vw, 48px); }
+.home-kicker, .circuit-kicker, .home-page .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted-strong);
+  font: 700 .875rem/1.4 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.home-kicker { margin: 0; }
+.home-kicker span { background: var(--safety); width: 21px; height: 7px; transform: skewX(-15deg); }
+.home-page h1 {
+  margin: clamp(18px, 3vw, 38px) 0 clamp(16px, 3vw, 32px);
+  font-size: clamp(3rem, 9.5vw, 8.5rem);
+  line-height: .92;
+  letter-spacing: -.075em;
+  overflow-wrap: normal;
+}
+.home-hero-details {
+  border-top: 1px solid var(--ink);
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+}
+.home-page .intro { border: 0; padding: 0; margin: 0; max-width: 49ch; font-size: 1.0625rem; }
+.archive-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 3px solid var(--safety);
+  font-weight: 750;
+  text-decoration: none;
+}
+.archive-cta:hover { color: var(--accent-bright); }
+.home-page .grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; }
+.home-page #ride, .home-page .map-panel { border-color: var(--ink); }
+.home-page #cover { background: var(--ink); }
+.home-page .play {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 58px;
+  padding: 0;
+  background: var(--safety);
+  color: var(--ink);
+}
+.home-page #cover:hover .play { background: #ff9a67; }
+.home-page #cover:focus-visible { outline-offset: -5px; }
+.home-page .detail { border-top: 0; }
+.home-page #meta:empty { display: none; }
+.circuit-kicker { margin: 0; padding: 18px 20px; border-bottom: 1px solid var(--ink); }
+.home-page .map-controls {
+  align-items: start;
+  flex-direction: column;
+  padding: 20px;
+}
+.home-page .map-controls label { font-size: .875rem; }
+.home-page select { width: 100%; max-width: 100%; font: inherit; }
+.home-page .map-choice {
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 0;
+}
+.home-page .external-choice { font-size: .875rem; }
+.home-page .external-choice a { display: inline-flex; min-height: 44px; align-items: center; }
+.home-page #archive:not([hidden]), .home-page #reset:not([hidden]) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+@media (max-width: 740px) {
+  .home-page .grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .home-page .header-nav { position: sticky; top: 0; padding: 6px 16px; row-gap: 1px; }
+  .home-page.has-fixed-nav { padding-top: 0; }
+  .home-page .header-nav .nav-brand { margin: 0; min-height: 44px; }
+  .home-page .header-nav .nav-pill {
+    padding: 6px 7px;
+    min-height: 44px;
+    font-size: .75rem;
+  }
+  .home-page .header-nav .nav-pill:first-child { padding-left: 3px; }
+}
+@media (max-width: 360px) {
+  .home-page h1 { font-size: 2.5rem; }
+  .home-page .header-nav .nav-pill { letter-spacing: 0; }
+}

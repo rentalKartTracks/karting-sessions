@@ -88,13 +88,13 @@ test('homepage loads only local content until approval and track selection still
   assert.equal(h.tileLayers.length, 0);
   assert.equal(h.maps.length, 0);
   assert.ok(h.requested.every(url => !/^https?:/.test(url)));
-  assert.ok(h.images.every(url => url === 'og-image.png'));
+  assert.ok(h.images.every(url => url === 'assets/hch-video-cover.svg'));
   assert.equal(h.element('track').options.length, 4);
   await h.select('Alpha circuit');
   assert.equal(h.element('title').textContent, 'Alpha circuit');
   assert.equal(h.element('watch').href, 'https://youtu.be/bbbbbbbbbbb');
   assert.equal(h.element('archive').href, 'sessions.html?track=Alpha%20circuit');
-  assert.equal(h.element('thumbnail').src, 'og-image.png');
+  assert.equal(h.element('thumbnail').src, 'assets/hch-video-cover.svg');
   assert.equal(h.tileLayers.length, 0);
 });
 
@@ -107,11 +107,11 @@ test('image approval applies to current and future rides and withdrawal resets i
   h.element('reset').handlers.click();
   assert.equal(h.element('thumbnail').src, 'https://i.ytimg.com/vi/aaaaaaaaaaa/hqdefault.jpg');
   h.element('stop-preview').handlers.click();
-  assert.equal(h.element('thumbnail').src, 'og-image.png');
+  assert.equal(h.element('thumbnail').src, 'assets/hch-video-cover.svg');
   assert.equal(h.reloads(), 1);
   assert.equal(h.tileLayers.length, 0, 'Image approval does not approve map tiles');
   const fresh = await setup();
-  assert.ok(fresh.images.every(url => url === 'og-image.png'));
+  assert.ok(fresh.images.every(url => url === 'assets/hch-video-cover.svg'));
 });
 
 test('map approval loads tiles once, preserves the selected track and can be withdrawn', async () => {
@@ -126,7 +126,7 @@ test('map approval loads tiles once, preserves the selected track and can be wit
   assert.equal(h.tileLayers[0].url, 'https://tile.openstreetmap.org/{z}/{x}/{y}.png');
   assert.deepEqual(Array.from(h.maps[0].views.at(-1).position), [55, 24]);
   assert.equal(h.element('stop-map').hidden, false);
-  assert.equal(h.element('thumbnail').src, 'og-image.png', 'Map approval does not approve YouTube images');
+  assert.equal(h.element('thumbnail').src, 'assets/hch-video-cover.svg', 'Map approval does not approve YouTube images');
   h.element('stop-map').handlers.click();
   assert.equal(h.reloads(), 1);
   const fresh = await setup();
@@ -141,5 +141,5 @@ test('invalid video IDs cannot generate external preview requests even after app
   await h.select('Invalid circuit');
   assert.equal(h.element('cover').hidden, true);
   assert.equal(h.element('watch').hidden, true);
-  assert.ok(h.images.every(url => url === 'og-image.png'));
+  assert.ok(h.images.every(url => url === 'assets/hch-video-cover.svg'));
 });

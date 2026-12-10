@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#191c20"/>
+  <g fill="none" stroke="#50575e" stroke-width="2">
+    <path d="M48 77V48h30m804 0h30v29m0 386v29h-30m-804 0H48v-29"/>
+    <path d="M48 145h864m-864 250h864" opacity=".6"/>
+  </g>
+  <g fill="#eeefeb" font-family="Arial, Helvetica, sans-serif">
+    <text x="66" y="106" font-size="24" font-weight="700" letter-spacing="4">HELMET CAM HEROES</text>
+    <text x="66" y="457" font-size="20" letter-spacing="3">WATCH ON YOUTUBE</text>
+  </g>
+  <path fill="#ef692c" d="M839 86h55l-8 20h-55z"/>
+</svg>
