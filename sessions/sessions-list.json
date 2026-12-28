@@ -837,13 +837,7 @@
             "session_date": "2024-07-06",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": {
-                "temp_max": 23.4,
-                "temp_min": 11.5,
-                "wind_kmh": 21.6,
-                "rain_mm": 0.1,
-                "condition": "Light drizzle"
-            },
+            "weather": null,
             "fastest_lap": "01:08.293",
             "average_lap": "01:10.679",
             "fastest_lap_s": 68.293,
@@ -1023,7 +1017,13 @@
             "session_date": "2026-12-13",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": null,
+            "weather": {
+                "temp_max": -1.0,
+                "temp_min": -3.1,
+                "wind_kmh": 17.6,
+                "rain_mm": 5.2,
+                "condition": "Snow"
+            },
             "fastest_lap": "01:00.503",
             "average_lap": "01:04.404",
             "fastest_lap_s": 60.503,
@@ -1591,13 +1591,7 @@
             "session_date": "2024-09-08",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": {
-                "temp_max": 24.3,
-                "temp_min": 13.8,
-                "wind_kmh": 15.1,
-                "rain_mm": 0.0,
-                "condition": "Partly cloudy"
-            },
+            "weather": null,
             "fastest_lap": "00:47.300",
             "average_lap": "00:49.325",
             "fastest_lap_s": 47.3,
@@ -1890,7 +1884,13 @@
             "session_date": "2025-05-28",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": null,
+            "weather": {
+                "temp_max": 20.2,
+                "temp_min": 11.6,
+                "wind_kmh": 15.3,
+                "rain_mm": 6.6,
+                "condition": "Light rain"
+            },
             "fastest_lap": "00:25.180",
             "average_lap": "00:26.317",
             "fastest_lap_s": 25.18,
@@ -2342,13 +2342,7 @@
             "session_date": "2026-04-10",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": {
-                "temp_max": 9.9,
-                "temp_min": -1.4,
-                "wind_kmh": 16.0,
-                "rain_mm": 0.0,
-                "condition": "Overcast"
-            },
+            "weather": null,
             "fastest_lap": "00:44.055",
             "average_lap": "00:45.272",
             "fastest_lap_s": 44.055,
@@ -2793,7 +2787,13 @@
             "session_date": "2025-07-13",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": null,
+            "weather": {
+                "temp_max": 24.4,
+                "temp_min": 13.1,
+                "wind_kmh": 8.4,
+                "rain_mm": 0.5,
+                "condition": "Light drizzle"
+            },
             "fastest_lap": "01:04.020",
             "average_lap": "01:04.954",
             "fastest_lap_s": 64.02,
@@ -2964,13 +2964,7 @@
             "session_date": "2024-06-26",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": {
-                "temp_max": 23.5,
-                "temp_min": 14.9,
-                "wind_kmh": 18.4,
-                "rain_mm": 0.0,
-                "condition": "Overcast"
-            },
+            "weather": null,
             "fastest_lap": "00:25.733",
             "average_lap": "00:28.274",
             "fastest_lap_s": 25.733,
@@ -3587,7 +3581,13 @@
             "session_date": "2024-09-08",
             "kart": "13 Ag",
             "has_video": true,
-            "weather": null,
+            "weather": {
+                "temp_max": 24.3,
+                "temp_min": 13.8,
+                "wind_kmh": 15.1,
+                "rain_mm": 0.0,
+                "condition": "Partly cloudy"
+            },
             "fastest_lap": "00:47.400",
             "average_lap": "00:51.291",
             "fastest_lap_s": 47.4,
@@ -3753,13 +3753,7 @@
             "session_date": "2026-07-17",
             "kart": "9 Ag",
             "has_video": true,
-            "weather": {
-                "temp_max": 26.5,
-                "temp_min": 15.9,
-                "wind_kmh": 13.9,
-                "rain_mm": 0.5,
-                "condition": "Light drizzle"
-            },
+            "weather": null,
             "fastest_lap": null,
             "average_lap": null,
             "fastest_lap_s": null,
