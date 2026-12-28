@@ -39,9 +39,10 @@
         "note": "Professional karting circuit",
         "configs": [
             "Summer",
-            "Winter"
+            "Winter",
+            "Winter 2026"
         ],
-        "sessions": 27,
+        "sessions": 28,
         "bestLap": "00:43.150",
         "bestDriver": "Ignas M."
     },
