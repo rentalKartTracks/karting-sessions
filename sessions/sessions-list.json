@@ -2871,6 +2871,41 @@
             "laps_count": 17
         },
         {
+            "id": "9b1f6fe5-b82f-4c2c-b215-c539d321a172",
+            "driver": "Justas Ž.",
+            "track": {
+                "name": "Plytinės Kartodromas",
+                "configuration": "Winter",
+                "maps_link": "https://maps.app.goo.gl/AmF51NGm8bysceeN9"
+            },
+            "session_date": "2026-12-13",
+            "kart": "9 Ag",
+            "has_video": true,
+            "video_key": "22cb1a6cbc969b47ffb95ba7ff7698c364f1a92aaf52707a5f4e94a5170fcc38",
+            "weather": {
+                "temp_max": -1.0,
+                "temp_min": -3.1,
+                "wind_kmh": 17.6,
+                "rain_mm": 5.2,
+                "condition": "Snow"
+            },
+            "fastest_lap": "01:02.035",
+            "average_lap": "01:13.305",
+            "fastest_lap_s": 62.035,
+            "average_lap_s": 73.305375,
+            "lap_times_s": [
+                63.703,
+                65.219,
+                67.795,
+                66.708,
+                64.759,
+                62.035,
+                62.75,
+                133.474
+            ],
+            "laps_count": 8
+        },
+        {
             "id": "55859a7b-9438-422f-b9cd-ca68816ecc95",
             "driver": "Kęstas Č.",
             "track": {
