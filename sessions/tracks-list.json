@@ -39,8 +39,7 @@
         "note": "Professional karting circuit",
         "configs": [
             "Summer",
-            "Winter",
-            "Winter 2026"
+            "Winter"
         ],
         "sessions": 29,
         "bestLap": "00:43.150",

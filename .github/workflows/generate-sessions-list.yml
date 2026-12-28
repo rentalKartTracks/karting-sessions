@@ -5,30 +5,61 @@ on:
     paths:
       - 'sessions/*.json'
       - '!sessions/sessions-list.json'
+      - '!sessions/tracks-list.json'
       - 'generate_list.py'
   workflow_dispatch:
+
+# Each run rebuilds both lists from the latest state of its branch.
+concurrency:
+  group: generate-sessions-list-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
   generate-list:
+    if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Check out the latest branch tip
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
 
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: '3.x'
 
-      - name: Run generator script
-        run: python generate_list.py
-
-      - name: Commit and push if changed
+      - name: Generate and publish session and track lists
+        shell: bash
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add sessions/sessions-list.json sessions/tracks-list.json
-          git diff --staged --quiet || (git commit -m "Auto-generate sessions and tracks lists" && git push)
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3; do
+            base=$(git rev-parse HEAD)
+            python generate_list.py
+            git add sessions/sessions-list.json sessions/tracks-list.json
+            if git diff --cached --quiet; then
+              echo "Both lists are up to date."
+              exit 0
+            fi
+
+            git commit -m "Auto-generate sessions and tracks lists"
+            if git push origin "HEAD:$GITHUB_REF"; then
+              exit 0
+            fi
+
+            # Another upload may have landed during generation. Rebuild from
+            # its commit instead of merging stale generated JSON or force-pushing.
+            git fetch --no-tags origin "$GITHUB_REF"
+            if [[ $(git rev-parse FETCH_HEAD) == "$base" || $attempt == 3 ]]; then
+              echo "::error::Could not publish both lists (attempt $attempt). See git push above."
+              exit 1
+            fi
+            echo "Branch changed during generation. Rebuilding both lists."
+            git switch --detach FETCH_HEAD
+          done
