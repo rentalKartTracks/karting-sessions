@@ -1,0 +1,48 @@
+{
+  "session_id": "9b1f6fe5-b82f-4c2c-b215-c539d321a172",
+  "driver": "Justas Ž.",
+  "fastest_lap": "01:02.035",
+  "track": {
+    "name": "Plytinės Kartodromas",
+    "configuration": "Winter",
+    "maps_link": "https://maps.app.goo.gl/AmF51NGm8bysceeN9"
+  },
+  "kart": "9 Ag",
+  "video_start_time": "00:29",
+  "video_url": "https://youtu.be/6zDrOdhx1wE",
+  "session_date": "2026-12-13",
+  "laps": [
+    {
+      "lap": 1,
+      "time": "01:03.703"
+    },
+    {
+      "lap": 2,
+      "time": "01:05.219"
+    },
+    {
+      "lap": 3,
+      "time": "01:07.795"
+    },
+    {
+      "lap": 4,
+      "time": "01:06.708"
+    },
+    {
+      "lap": 5,
+      "time": "01:04.759"
+    },
+    {
+      "lap": 6,
+      "time": "01:02.035"
+    },
+    {
+      "lap": 7,
+      "time": "01:02.750"
+    },
+    {
+      "lap": 8,
+      "time": "02:13.474"
+    }
+  ]
+}
