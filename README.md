@@ -12,6 +12,22 @@ A comprehensive telemetry tracking system for karting sessions with advanced fil
 - **Responsive Design**: Works on desktop, tablet, and mobile devices
 - **Interactive Legend**: Built-in help system explaining all badges and trends
 
+## Import a YouTube session
+
+In [New Session](https://helmetcamheroes.com/admin.html), paste the video URL. With a YouTube Data API key configured in this browser the form reads both title and description. Without a key it tries the public title. Use **Paste details** for any missing text.
+
+Example title and description
+
+    Plytinės kartodromas - Povilas L. "00:44.849" (2026-10-04) Full session
+    Driver - Povilas L.
+    00:00 Intro
+    00:21 Lap 1 - 00:50.196
+    01:11 Lap 2 - 00:44.849
+
+The first lap sets the onboard start. If there are no chapters, use **Bulk Import** for one lap time per line and enter the start manually. Check the engine suggestion, select the configuration and review the fastest lap. **Publish to GitHub** is a separate action.
+
+Duplicate warnings use YouTube IDs from the generated archive, plus successful saves in the open form while the archive rebuilds. The same video can be reused after confirmation. The generated list stores comparison hashes. The individual session files still contain the original URLs and are public.
+
 ## 🚀 Running Locally
 
 ### Prerequisites

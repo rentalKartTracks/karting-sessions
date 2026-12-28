@@ -16,7 +16,8 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('session-id-label').textContent = 'ID: ' + sessionId;
   renderTokenStatus();
   renderYtKeyStatus();
-  loadAllSessions();
+  setupImport();
+  archiveReady = loadAllSessions();
 
   const id = new URLSearchParams(location.search).get('id');
   if (id) loadSessionById(id);
@@ -177,16 +178,20 @@ async function getFileSha(path) {
 function buildSessionData() {
   if (laps.length === 0) { alert('Please add at least one lap.'); return null; }
 
-  let fastestTime = Infinity, fastestLapStr = '';
-  laps.forEach(l => {
-    const t = parseTime(l.time);
-    if (t < fastestTime) { fastestTime = t; fastestLapStr = l.time; }
-  });
+  const normalized = laps.map(l => ({ ...l, time: SessionImport.lapTime(l.time) }));
+  const invalid = normalized.findIndex(l => !l.time);
+  if (invalid !== -1) {
+    alert('Check lap ' + (invalid + 1) + '. Use 00:45.123 or 45.123.');
+    return null;
+  }
+  const url = field('video_url').value.trim();
+  const id = SessionImport.videoId(url);
+  if (url && !id) { alert('Enter a valid YouTube video URL or leave the field blank.'); return null; }
 
   return {
     session_id: sessionId,
     driver: document.getElementById('driver').value.trim(),
-    fastest_lap: fastestLapStr,
+    fastest_lap: SessionImport.fastest(normalized).time,
     track: {
       name: document.getElementById('track_name').value.trim(),
       configuration: document.getElementById('track_config').value.trim(),
@@ -194,9 +199,9 @@ function buildSessionData() {
     },
     kart: document.getElementById('kart').value.trim(),
     video_start_time: document.getElementById('video_start_time').value.trim(),
-    video_url: document.getElementById('video_url').value.trim(),
+    video_url: id && (!isEditing || id !== originalVideo) ? 'https://youtu.be/' + id : url,
     session_date: document.getElementById('session_date').value,
-    laps
+    laps: normalized
   };
 }
 
@@ -216,6 +221,7 @@ function loadIntoForm(data) {
   document.getElementById('video_start_time').value = data.video_start_time || '';
 
   laps = (data.laps || []).map(l => ({ ...l }));
+  resetImport(true);
   renderLaps();
 
   document.getElementById('delete-btn').classList.remove('hidden');
@@ -233,6 +239,7 @@ function clearForm() {
   document.getElementById('session-id-label').textContent = 'ID: ' + sessionId;
   document.getElementById('session_date').valueAsDate = new Date();
   document.getElementById('delete-btn').classList.add('hidden');
+  resetImport(false);
   renderLaps();
 }
 
@@ -244,30 +251,36 @@ function resetForm() {
 
 // ── Lap management ─────────────────────────────────────────────────────────
 function addLap() {
+  manual.add('laps');
   laps.push({ lap: laps.length + 1, time: '' });
   renderLaps();
 }
 
 function removeLap(i) {
+  manual.add('laps');
   laps.splice(i, 1);
+  if (!laps.length) manual.delete('laps');
   laps.forEach((l, idx) => l.lap = idx + 1);
   renderLaps();
 }
 
 function updateLapTime(i, val) {
+  manual.add('laps');
   laps[i].time = val.trim();
+  renderFastest();
 }
 
 function renderLaps() {
+  renderFastest();
   const c = document.getElementById('laps-container');
   c.innerHTML = '';
   laps.forEach((lap, i) => {
     const d = document.createElement('div');
     d.className = 'lap-item';
     d.innerHTML = `
-      <span class="lap-num">#${lap.lap}</span>
-      <input class="lap-input" value="${lap.time}" placeholder="00:00.000"
-        onchange="updateLapTime(${i}, this.value)">
+      <span class="lap-num">#${i + 1}</span>
+      <input class="lap-input" aria-label="Lap ${i+1}" value="${escHtml(lap.time)}" placeholder="00:00.000"
+        oninput="updateLapTime(${i}, this.value)">
       <button class="lap-del" type="button" onclick="removeLap(${i})">✕</button>
     `;
     c.appendChild(d);
@@ -279,95 +292,214 @@ function toggleBulk() { document.getElementById('bulk-box').classList.toggle('hi
 function hideBulk()   { document.getElementById('bulk-box').classList.add('hidden'); document.getElementById('bulk-text').value = ''; }
 
 function processBulk() {
-  const lines = document.getElementById('bulk-text').value.split('\n');
-  const newLaps = [];
-
-  lines.forEach(line => {
-    const clean = line.trim();
-    if (!clean) return;
-    const m = clean.match(/(\d{1,2}:\d{2}(\.\d*)?|\d{1,3}(\.\d*)?)/);
-    if (!m) return;
-    let t = m[0];
-    if (!t.includes(':')) {
-      const sec = parseFloat(t);
-      const mins = Math.floor(sec / 60);
-      const rem = (sec % 60).toFixed(3).padStart(6, '0');
-      t = `${String(mins).padStart(2, '0')}:${rem}`;
-    } else {
-      const [mm, ss] = t.split(':');
-      let s = ss;
-      if (!s.includes('.')) s += '.000';
-      else while (s.split('.')[1].length < 3) s += '0';
-      t = `${mm.padStart(2, '0')}:${s}`;
-    }
-    newLaps.push({ lap: laps.length + newLaps.length + 1, time: t });
-  });
-
-  if (!newLaps.length) { alert('No valid lap times found. Format: 00:45.123 or 45.123'); return; }
-  laps = [...laps, ...newLaps];
+  const result = SessionImport.bulk(field('bulk-text').value);
+  if (result.invalid) {
+    alert('Check the times and lap numbers. Paste one time per line, such as 00:45.123 or 45.123.');
+    return;
+  }
+  if (!laps.length && result.start) fillField('video_start_time', result.start);
+  manual.add('laps');
+  for (const { time } of result.laps) laps.push({ lap: laps.length + 1, time });
   renderLaps();
   hideBulk();
 }
 
-// ── YouTube prefill ────────────────────────────────────────────────────────
+// ── YouTube import ──────────────────────────────────────────────────────────
+const field = id => document.getElementById(id);
+const autoFields = ['driver', 'session_date', 'track_name', 'maps_link', 'kart', 'video_start_time'];
+const manual = new Set();
+const recentlySaved = new Map();
+let tracks = [], archiveReady, indexReady = false;
+let timer, revision = 0, currentVideo = '', originalVideo = '', statedBest = '';
 
-function extractYouTubeId(url) {
-  const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([A-Za-z0-9_-]{11})/);
-  return m ? m[1] : null;
+function fillField(id, value) {
+  if (!manual.has(id)) field(id).value = value || '';
+}
+
+function setupImport() {
+  for (const id of autoFields) {
+    field(id).addEventListener('input', () => {
+      manual.add(id);
+      if (id === 'track_name' || id === 'driver') updateSuggestions();
+      if (id === 'kart') field('kart-hint').textContent = '';
+    });
+  }
+  field('video_url').addEventListener('input', videoChanged);
+  field('video_url').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); importYouTube(); }
+  });
+}
+
+function cancelImport() {
+  clearTimeout(timer);
+  revision++;
+  field('import-status').textContent = '';
+}
+
+function resetImport(editing) {
+  cancelImport();
+  manual.clear();
+  if (editing) {
+    for (const id of autoFields) if (field(id).value) manual.add(id);
+    if (laps.length) manual.add('laps');
+  }
+  currentVideo = SessionImport.videoId(field('video_url').value);
+  originalVideo = currentVideo;
+  statedBest = '';
+  field('video-warning').textContent = '';
+  field('kart-hint').textContent = '';
+  hideDescImport();
+  hideBulk();
+  updateSuggestions(false);
+  if (currentVideo) showDuplicates(currentVideo);
+}
+
+function updateSuggestions(fill = true) {
+  const result = SessionImport.suggestions(field('track_name').value, field('driver').value, tracks, allSessions);
+  field('config-options').replaceChildren(...(result.configs || []).map(c => new Option(c, c)));
+  if (!fill) return;
+  fillField('kart', result.kart);
+  fillField('maps_link', result.maps_link);
+  field('kart-hint').textContent = !manual.has('kart') && result.kart ? 'Suggested from a previous session here. Check the engine.' : '';
+}
+
+function videoChanged() {
+  cancelImport();
+  const url = field('video_url').value.trim();
+  const id = SessionImport.videoId(url);
+  if (id !== currentVideo) {
+    for (const name of autoFields) fillField(name, '');
+    statedBest = '';
+    if (!manual.has('laps')) laps = [];
+    renderLaps();
+    updateSuggestions();
+  }
+  currentVideo = id;
+  field('video-warning').textContent = '';
+  if (!url) return;
+  if (!id) {
+    field('import-status').textContent = 'Enter a YouTube video link to import details.';
+    return;
+  }
+  showDuplicates(id);
+  timer = setTimeout(importYouTube, 400);
+}
+
+async function duplicateInfo(id, self) {
+  await archiveReady;
+  let key;
+  try { key = await SessionImport.videoKey(id); } catch { return { matches: [], incomplete: true }; }
+  const matches = [...allSessions.filter(s => !recentlySaved.has(s.id)), ...recentlySaved.values()]
+    .filter(s => s.id !== self && s.video_key === key);
+  return { key, matches, incomplete: !indexReady };
+}
+
+async function showDuplicates(id) {
+  const self = sessionId;
+  const { matches, incomplete } = await duplicateInfo(id, self);
+  if (self !== sessionId || id !== currentVideo) return;
+  const box = field('video-warning');
+  box.textContent = matches.length ? 'Video already used · ' : incomplete ? 'Duplicate check unavailable. Check All Sessions before publishing.' : '';
+  matches.forEach((s, i) => {
+    const link = document.createElement('a');
+    link.href = 'session.html?id=' + encodeURIComponent(s.id);
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = [s.driver, s.track?.name, s.session_date].filter(Boolean).join(' · ');
+    if (i) box.append(' / ');
+    box.append(link);
+  });
 }
 
 async function importYouTube() {
-  const url = document.getElementById('video_url').value.trim();
-  if (!url) return;
-  const id = extractYouTubeId(url);
-  if (!id) return;
-
-  const ytKey = getYtKey();
-  if (ytKey) {
-    try {
-      setStatus('busy', 'Fetching YouTube info…');
-      const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet&id=${id}&key=${ytKey}`);
-      if (!res.ok) { setStatus('err', '✗ YouTube API error'); return; }
-      const snippet = (await res.json()).items?.[0]?.snippet;
-      if (!snippet) { setStatus('err', '✗ Video not found'); return; }
-      prefillFromTitle(snippet.title);
-      applyDescription(snippet.description);
-    } catch (ex) {
-      setStatus('err', '✗ ' + ex.message);
-    }
-  } else {
-    try {
-      const res = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`);
-      if (!res.ok) return;
-      prefillFromTitle((await res.json()).title);
-    } catch {}
+  cancelImport();
+  const request = revision;
+  const id = SessionImport.videoId(field('video_url').value);
+  if (!id) {
+    field('import-status').textContent = 'Paste a valid YouTube link or use Paste details.';
+    return;
+  }
+  field('import-status').textContent = 'Reading video details…';
+  const key = getYtKey();
+  const url = key
+    ? 'https://www.googleapis.com/youtube/v3/videos?part=snippet&id=' + id + '&key=' + encodeURIComponent(key)
+    : 'https://www.youtube.com/oembed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id) + '&format=json';
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    const video = key ? data.items?.[0]?.snippet : data;
+    if (!video?.title) throw new Error();
+    await archiveReady;
+    if (request !== revision) return;
+    applyMetadata(video.title, video.description || '', !key);
+  } catch {
+    if (request === revision) field('import-status').textContent =
+      'Could not read the video. Use Paste details for the title and description, or enter the fields below.';
   }
 }
 
-function prefillFromTitle(title) {
-  // Expected title format: "Track - Driver "FastestLap" (YYYY-MM-DD)"
-  const m = title.replace(/[‎‏​]/g, '')
-    .match(/^(.+?)\s*[-–]\s*(.+?)\s*"[^"]*"\s*\((\d{4}-\d{2}-\d{2})\)$/);
-  if (!m) return;
-  const [, track, driver, date] = m;
-  if (!document.getElementById('track_name').value)  document.getElementById('track_name').value  = track.trim();
-  if (!document.getElementById('driver').value)       document.getElementById('driver').value       = driver.trim();
-  document.getElementById('session_date').value = date;
+function toggleDescImport() { field('desc-box').classList.toggle('hidden'); }
+function hideDescImport() { field('desc-box').classList.add('hidden'); field('desc-text').value = ''; }
+
+async function processDescImport() {
+  const raw = field('desc-text').value.trim();
+  if (!raw) return;
+  cancelImport();
+  const request = revision;
+  await archiveReady;
+  if (request !== revision) return;
+  if (!currentVideo && !isEditing) fillField('session_date', '');
+  const first = raw.split('\n')[0];
+  const title = /^(?:\*?driver|session date|fastest lap|lap\s*\d|\d+:)/i.test(first) ? '' : first;
+  if (applyMetadata(title, raw, false)) {
+    // When details are pasted before the URL, keep them as manual input.
+    if (!currentVideo) {
+      for (const id of autoFields) if (field(id).value) manual.add(id);
+      if (laps.length) manual.add('laps');
+    }
+    hideDescImport();
+  }
 }
 
-// ── Description import ─────────────────────────────────────────────────────
+function applyMetadata(title, description, titleOnly) {
+  const result = SessionImport.metadata(title, description, tracks, allSessions);
+  const notes = [];
+  for (const id of ['driver', 'session_date', 'track_name']) {
+    if (result[id]) fillField(id, result[id]);
+  }
+  if (result.track_name || result.driver) updateSuggestions();
+  if (!field('maps_link').value && (!field('track_name').value || field('track_name').value === result.track_name)) {
+    fillField('maps_link', result.maps_link);
+  }
+  if (result.stated) statedBest = result.stated;
+  if (result.invalid) {
+    notes.push('Check the chapter times and lap numbers. No laps imported.');
+  } else if (result.laps.length) {
+    if (manual.has('laps')) notes.push('Kept your edited laps.');
+    else {
+      laps = result.laps;
+      notes.push('Imported ' + laps.length + ' laps.');
+    }
+    if (result.start) fillField('video_start_time', result.start);
+  } else if (titleOnly) {
+    notes.push('Title only. Use Paste details for the description or set up a YouTube key.');
+  } else if (!laps.length) {
+    notes.push('No lap chapters found. Use Bulk Import for your timing sheet.');
+  }
+  renderLaps();
+  if (!field('track_config').value) notes.push('Choose the track configuration below.');
+  field('import-status').textContent = notes.join(' ');
+  return !result.invalid;
+}
 
-function normalizeBold(s) {
-  return [...s].map(c => {
-    const cp = c.codePointAt(0);
-    if (cp >= 0x1D400 && cp <= 0x1D419) return String.fromCharCode(cp - 0x1D400 + 65); // Math Bold A-Z
-    if (cp >= 0x1D41A && cp <= 0x1D433) return String.fromCharCode(cp - 0x1D41A + 97); // Math Bold a-z
-    if (cp >= 0x1D5D4 && cp <= 0x1D5ED) return String.fromCharCode(cp - 0x1D5D4 + 65); // Sans-Serif Bold A-Z
-    if (cp >= 0x1D5EE && cp <= 0x1D607) return String.fromCharCode(cp - 0x1D5EE + 97); // Sans-Serif Bold a-z
-    if (cp >= 0x1D7CE && cp <= 0x1D7D7) return String.fromCharCode(cp - 0x1D7CE + 48); // Math Bold 0-9
-    if (cp >= 0x1D7EC && cp <= 0x1D7F5) return String.fromCharCode(cp - 0x1D7EC + 48); // Sans-Serif Bold 0-9
-    return c;
-  }).join('');
+function renderFastest() {
+  const best = SessionImport.fastest(laps);
+  const box = field('fastest-lap');
+  const mismatch = best && statedBest && best.time !== statedBest;
+  box.classList.toggle('warning', !!mismatch);
+  box.textContent = best ? 'Fastest · Lap ' + best.lap + ' · ' + best.time +
+    (mismatch ? ' · Check video title (' + statedBest + ')' : '') : '';
 }
 
 function fmtLapTime(t) {
@@ -382,48 +514,6 @@ function fmtLapTime(t) {
   const mins = Math.floor(sec / 60);
   const rem = (sec % 60).toFixed(3).padStart(6, '0');
   return String(mins).padStart(2, '0') + ':' + rem;
-}
-
-function toggleDescImport() { document.getElementById('desc-box').classList.toggle('hidden'); }
-function hideDescImport()   { document.getElementById('desc-box').classList.add('hidden'); document.getElementById('desc-text').value = ''; }
-
-function processDescImport() {
-  const raw = document.getElementById('desc-text').value;
-  if (!raw.trim()) return;
-  applyDescription(raw);
-  hideDescImport();
-}
-
-function applyDescription(raw) {
-  const clean = raw.replace(/[‎‏​‌‍﻿]/g, '');
-  let driver = '', mapsLink = '', trackName = '', onboardStart = '';
-  const newLaps = [];
-
-  for (const line of clean.split('\n')) {
-    const norm = normalizeBold(line.trim());
-
-    const driverM = norm.match(/^Driver:\s*(.+)/i);
-    if (driverM) { driver = driverM[1].trim(); continue; }
-
-    const lapM = norm.match(/^\*?(\d{1,2}:\d{2})\s+Lap\s+(\d+)\s*-\s*([\d:.]+)/i);
-    if (lapM) {
-      const [, chapterTime, lapNum, lapTime] = lapM;
-      if (parseInt(lapNum) === 1) onboardStart = chapterTime;
-      newLaps.push({ lap: parseInt(lapNum), time: fmtLapTime(lapTime) });
-      continue;
-    }
-
-    const mapM = norm.match(/^(.+?)\s+-\s+(https?:\/\/\S+)/);
-    if (mapM) { trackName = mapM[1].trim(); mapsLink = mapM[2]; }
-  }
-
-  if (driver      && !document.getElementById('driver').value)            document.getElementById('driver').value            = driver;
-  if (trackName   && !document.getElementById('track_name').value)        document.getElementById('track_name').value        = trackName;
-  if (mapsLink    && !document.getElementById('maps_link').value)         document.getElementById('maps_link').value         = mapsLink;
-  if (onboardStart && !document.getElementById('video_start_time').value) document.getElementById('video_start_time').value = onboardStart;
-  if (newLaps.length) { laps = newLaps; renderLaps(); }
-
-  if (newLaps.length) setStatus('ok', `✓ Imported ${newLaps.length} lap${newLaps.length !== 1 ? 's' : ''}` + (onboardStart ? `, start ${onboardStart}` : ''));
 }
 
 // ── Download JSON ──────────────────────────────────────────────────────────
@@ -445,8 +535,22 @@ async function handlePublish(e) {
   const data = buildSessionData();
   if (!data) return;
 
-  const btn = document.getElementById('publish-btn');
+  const btn = field('publish-btn');
+  if (btn.disabled) return;
   btn.disabled = true;
+  const id = SessionImport.videoId(data.video_url);
+  let key = null;
+  if (id) {
+    const check = await duplicateInfo(id, data.session_id);
+    key = check.key;
+    const warning = check.matches.length
+      ? 'This video is already used by ' + check.matches.map(s => s.driver + ' (' + s.session_date + ')').join(', ') + '. Publish it again?'
+      : check.incomplete ? 'Duplicate check unavailable. Publish anyway?' : '';
+    if (sessionId !== data.session_id || id !== currentVideo || (warning && !confirm(warning))) {
+      renderTokenStatus();
+      return;
+    }
+  }
   btn.textContent = '⏳ Publishing…';
   setStatus('busy', 'Committing to GitHub…');
 
@@ -467,8 +571,9 @@ async function handlePublish(e) {
 
     if (res.ok) {
       setStatus('ok', '✓ Published! Dashboard updates in ~30 seconds.');
-      clearForm();
-      loadAllSessions();
+      recentlySaved.set(data.session_id, { ...data, id: data.session_id, video_key: key });
+      if (sessionId === data.session_id) clearForm();
+      archiveReady = loadAllSessions();
     } else {
       const err = await res.json();
       setStatus('err', '✗ ' + (err.message || 'GitHub error'));
@@ -506,7 +611,8 @@ async function handleDelete() {
       setStatus('ok', '✓ Deleted. Dashboard updates in ~30 seconds.');
       document.getElementById('delete-btn').classList.add('hidden');
       isEditing = false;
-      loadAllSessions();
+      recentlySaved.delete(sessionId);
+      archiveReady = loadAllSessions();
     } else {
       const err = await res.json();
       setStatus('err', '✗ ' + (err.message || 'GitHub error'));
@@ -518,16 +624,28 @@ async function handleDelete() {
 
 // ── Sessions list ──────────────────────────────────────────────────────────
 async function loadAllSessions() {
-  try {
-    const res = await fetch('sessions/sessions-list.json', { cache: 'no-cache' });
-    if (!res.ok) return;
-    const data = await res.json();
-    allSessions = (data.sessions || []).sort((a, b) =>
-      (b.session_date || '').localeCompare(a.session_date || '')
-    );
+  const read = async path => {
+    const res = await fetch('sessions/' + path, { cache: 'no-cache', signal: AbortSignal.timeout(10000) });
+    if (!res.ok) throw new Error();
+    return res.json();
+  };
+  indexReady = false;
+  const [list, catalog] = await Promise.allSettled([read('sessions-list.json'), read('tracks-list.json')]);
+  if (Array.isArray(list.value?.sessions)) {
+    allSessions = list.value.sessions.sort((a, b) => (b.session_date || '').localeCompare(a.session_date || ''));
+    indexReady = allSessions.length > 0 && allSessions.every(s => !s.has_video || /^[a-f0-9]{64}$/.test(s.video_key));
     renderSessionList();
-    populateDatalists();
-  } catch {}
+  } else {
+    field('sessions-list').textContent = 'Could not load the session list. Reload to try again.';
+  }
+  if (Array.isArray(catalog.value)) tracks = catalog.value;
+  if (!tracks.length) {
+    tracks = [...new Set(allSessions.map(s => s.track?.name).filter(Boolean))].map(name => ({
+      name, configs: [...new Set(allSessions.filter(s => s.track?.name === name).map(s => s.track.configuration).filter(Boolean))]
+    }));
+  }
+  populateDatalists();
+  updateSuggestions(!isEditing);
 }
 
 // Feed the form's <datalist> autocompletes with existing values so names are
@@ -537,12 +655,10 @@ function populateDatalists() {
   const fill = (id, values) => {
     const dl = document.getElementById(id);
     if (!dl) return;
-    dl.innerHTML = [...new Set(values.filter(Boolean))].sort()
-      .map(v => `<option value="${String(v).replace(/"/g, '&quot;')}"></option>`).join('');
+    dl.replaceChildren(...[...new Set(values.filter(Boolean))].sort().map(v => new Option(v, v)));
   };
   fill('driver-options', allSessions.map(s => s.driver));
-  fill('track-options',  allSessions.map(s => s.track?.name));
-  fill('config-options', allSessions.map(s => s.track?.configuration));
+  fill('track-options', tracks.map(t => t.name));
   fill('kart-options',   allSessions.map(s => s.kart));
 }
 
@@ -579,13 +695,13 @@ function renderSessionList() {
 
     row.innerHTML = `
       <div class="session-info">
-        <div class="session-title">${s.driver} — ${trackLabel}</div>
-        <div class="session-meta">${meta}</div>
+        <div class="session-title">${escHtml(s.driver)} — ${escHtml(trackLabel)}</div>
+        <div class="session-meta">${escHtml(meta)}</div>
       </div>
       <div class="session-acts">
         <a href="session.html?id=${s.id}" target="_blank" class="btn btn-secondary btn-sm">View</a>
         <button class="btn btn-secondary btn-sm" onclick="loadSessionById('${s.id}')">Edit</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteById('${s.id}', '${esc(s.driver)}')">Delete</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteById('${s.id}', '${escHtml(esc(s.driver))}')">Delete</button>
       </div>
     `;
     el.appendChild(row);
@@ -607,6 +723,7 @@ async function deleteById(id, driver) {
     });
 
     if (res.ok) {
+      recentlySaved.delete(id);
       allSessions = allSessions.filter(s => s.id !== id);
       renderSessionList();
     } else {
@@ -619,12 +736,6 @@ async function deleteById(id, driver) {
 }
 
 // ── Utilities ──────────────────────────────────────────────────────────────
-function parseTime(t) {
-  if (!t) return Infinity;
-  const parts = t.split(':');
-  return parts.length === 2 ? parseInt(parts[0]) * 60 + parseFloat(parts[1]) : (parseFloat(t) || Infinity);
-}
-
 function esc(str) {
   return (str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 }

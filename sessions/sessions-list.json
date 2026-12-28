@@ -11,6 +11,7 @@
             "session_date": "2024-08-08",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "daf29c184294d2e7b268d873aae64c210f016df40c277fded251e7c623f92030",
             "weather": {
                 "temp_max": 24.6,
                 "temp_min": 14.8,
@@ -43,6 +44,7 @@
             "session_date": "2026-06-07",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "0b3e98e7486173676aa542648f6f10dc62c9045ad8a541d9582b17070655d8d7",
             "weather": {
                 "temp_max": 22.4,
                 "temp_min": 11.2,
@@ -77,6 +79,7 @@
             "session_date": "2025-07-17",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "2e335d1e060befbc99db6460b079c4439df6f6010be8cad094df3529dc1a67b4",
             "weather": {
                 "temp_max": 23.3,
                 "temp_min": 13.5,
@@ -116,6 +119,7 @@
             "session_date": "2025-07-13",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "817820c355782a1273c966d30bcda0dba36f46b471686e16dbf4d4b746d994b1",
             "weather": {
                 "temp_max": 24.4,
                 "temp_min": 13.1,
@@ -150,6 +154,7 @@
             "session_date": "2026-08-21",
             "kart": "",
             "has_video": true,
+            "video_key": "d2fe560335e093976bbff4d2bb406991ecf53aed2741076b7c03d45f0bfbd567",
             "weather": {
                 "temp_max": 23.0,
                 "temp_min": 13.6,
@@ -193,6 +198,7 @@
             "session_date": "2024-07-29",
             "kart": "",
             "has_video": true,
+            "video_key": "d921d5343c75e1d59a22d6bab6fbe09e7e624b540392936a4561f96fc5f2f1cb",
             "weather": null,
             "fastest_lap": "00:58.225",
             "average_lap": "00:59.634",
@@ -220,6 +226,7 @@
             "session_date": "2026-03-15",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "585945bafe95852155079f357b9044d44fa3a030e5864a16918f900de8724f3a",
             "weather": null,
             "fastest_lap": "00:38.361",
             "average_lap": "00:39.485",
@@ -262,6 +269,7 @@
             "session_date": "2025-05-23",
             "kart": "",
             "has_video": true,
+            "video_key": "03b651652e9dc39c016fa025a4149fee7ba16068d1f3c374c2d3e2eb402e0233",
             "weather": null,
             "fastest_lap": "00:57.516",
             "average_lap": "00:58.723",
@@ -290,6 +298,7 @@
             "session_date": "2026-03-29",
             "kart": "13 Ag",
             "has_video": true,
+            "video_key": "61f3570c2de6f4ce81f001d671f905fa1c0629b4a9bc3bf3c6b35b181f85a36d",
             "weather": {
                 "temp_max": 16.8,
                 "temp_min": 1.1,
@@ -325,6 +334,7 @@
             "session_date": "2026-04-10",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "2b646807af2ecad57f63ef3d27a6a9ac82a8048f51f9af7e330c9e8bc82ca761",
             "weather": {
                 "temp_max": 9.9,
                 "temp_min": -1.4,
@@ -364,6 +374,7 @@
             "session_date": "2025-09-11",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "e16c2f32e351f76eb52db70229ea7308001323ab65ab7bd74f68ec1dbbabc6f8",
             "weather": null,
             "fastest_lap": "00:18.534",
             "average_lap": "00:19.400",
@@ -429,6 +440,7 @@
             "session_date": "2026-05-25",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "73232b67f993478a4397192b759a6f433251ab67cfd02208f03f11021f1a9e60",
             "weather": null,
             "fastest_lap": "00:27.761",
             "average_lap": "00:34.631",
@@ -461,6 +473,7 @@
             "session_date": "2026-03-15",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "b3f62a2477b995c756f946f1e3e76d88fcceb2085358c382b47e02220cf6f87a",
             "weather": null,
             "fastest_lap": "00:39.566",
             "average_lap": "00:41.359",
@@ -502,6 +515,7 @@
             "session_date": "2026-02-08",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "ee582aed911db66201ec1b63173d433730a7c824e1708a09282894438cd73fc4",
             "weather": {
                 "temp_max": -4.4,
                 "temp_min": -12.4,
@@ -533,6 +547,7 @@
             "session_date": "2026-03-15",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "d99c2f7eed0f1c1097133b06ca253c22b12a1734559cdb76862d2a30a14fb4b4",
             "weather": null,
             "fastest_lap": "00:38.701",
             "average_lap": "00:40.396",
@@ -574,6 +589,7 @@
             "session_date": "2026-12-13",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "c866e32e43dd799aa7f541645b240924d2aea3175b68c34fe26c584cf992f99f",
             "weather": {
                 "temp_max": -1.0,
                 "temp_min": -3.1,
@@ -608,6 +624,7 @@
             "session_date": "2025-07-13",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "e07316a9701eeaed3cab4bfdb38d63c57379e6cd6122e365c32f3310afc0fe50",
             "weather": {
                 "temp_max": 24.4,
                 "temp_min": 13.1,
@@ -642,6 +659,7 @@
             "session_date": "2024-07-06",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "15634ad34d2e06ce7fc2447f979504bfe7738b009aa8d85aaec212827398c6ac",
             "weather": {
                 "temp_max": 23.4,
                 "temp_min": 11.5,
@@ -675,6 +693,7 @@
             "session_date": "2026-03-29",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "3374dd8f8f663f5543d0b62add4fb01614c1a332e9e4cada13753058d9b38d75",
             "weather": {
                 "temp_max": 16.8,
                 "temp_min": 1.1,
@@ -710,6 +729,7 @@
             "session_date": "2025-05-23",
             "kart": "",
             "has_video": true,
+            "video_key": "fbdea649b33b576325d5c7c42e2cf2188cbd1a7b0597e4946e146ef50bc27916",
             "weather": null,
             "fastest_lap": "00:56.240",
             "average_lap": "00:56.773",
@@ -738,6 +758,7 @@
             "session_date": "2024-08-16",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "0e5192bae9bebe2d471aec204b4664f25d47fba3c519dccb70b9d7b0db9b2496",
             "weather": {
                 "temp_max": 25.0,
                 "temp_min": 17.1,
@@ -772,6 +793,7 @@
             "session_date": "2025-10-11",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "cf3394814e4b4be017d90533fb1406b95ff5da0db69d4084f526bd30e9d2df6d",
             "weather": null,
             "fastest_lap": "00:18.050",
             "average_lap": "00:19.246",
@@ -837,6 +859,7 @@
             "session_date": "2024-07-06",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "027ff36473e75f2c104c6715a93ad2de8cf253134d761b812cd58b7abd640d49",
             "weather": null,
             "fastest_lap": "01:08.293",
             "average_lap": "01:10.679",
@@ -864,6 +887,7 @@
             "session_date": "2024-04-27",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "78119fdd35e33a81f360ec65cceab98b805848c412a031421d3c6d8537a50ce4",
             "weather": {
                 "temp_max": 16.5,
                 "temp_min": 5.0,
@@ -899,6 +923,7 @@
             "session_date": "2024-10-16",
             "kart": "13 Ag",
             "has_video": true,
+            "video_key": "f9d5fd88e567a184da30a964808dcfe065afbd7d8c765bb478dadbd92a873bed",
             "weather": {
                 "temp_max": 9.5,
                 "temp_min": 1.8,
@@ -932,6 +957,7 @@
             "session_date": "2026-02-14",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "01a3b00b39c76c1b51b1dcf88c07e2db803499d473ac239a2d48fe2a975e68cb",
             "weather": null,
             "fastest_lap": "00:25.906",
             "average_lap": "00:28.676",
@@ -982,6 +1008,7 @@
             "session_date": "2025-07-13",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "3bfb154e2557307d4881554e4de25282ea517f2edb0f0694d9ccbdad26816c79",
             "weather": {
                 "temp_max": 24.4,
                 "temp_min": 13.1,
@@ -1017,6 +1044,7 @@
             "session_date": "2026-12-13",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "beffa1917d731ebfe58ef7fb807c5e1945df3f21333dbff66f84fa3bd7299ae3",
             "weather": {
                 "temp_max": -1.0,
                 "temp_min": -3.1,
@@ -1052,6 +1080,7 @@
             "session_date": "2026-04-24",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "46f5d119ea29c15767e91689b17749f1214502740954b0e2acfc6bccb29dbcd8",
             "weather": {
                 "temp_max": 11.3,
                 "temp_min": 0.9,
@@ -1091,6 +1120,7 @@
             "session_date": "2026-08-11",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "c72773f8957febca3fbaeda647ba6298709b957e1efed2713cca72b7eef5c5d1",
             "weather": null,
             "fastest_lap": "00:53.194",
             "average_lap": "00:56.001",
@@ -1119,6 +1149,7 @@
             "session_date": "2026-04-01",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "102854ef5aef34480435a50ccb12b161add48372e3010ef48eb9c24fbb392b28",
             "weather": {
                 "temp_max": 13.1,
                 "temp_min": 3.2,
@@ -1157,6 +1188,7 @@
             "session_date": "2026-01-11",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "b19d6839d08fd07a58e1c3cbfe48e42b9a240ea00665f9e8f0756ad0b850d34f",
             "weather": {
                 "temp_max": -12.1,
                 "temp_min": -17.3,
@@ -1189,6 +1221,7 @@
             "session_date": "2025-07-13",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "d00e2c0c31c41d433729859cc64c20555ed3a6ed253f478943a7b9db892c69a4",
             "weather": {
                 "temp_max": 24.4,
                 "temp_min": 13.1,
@@ -1224,6 +1257,7 @@
             "session_date": "2026-02-08",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "3af0f0d756ffe78b47e2f63039553796db65124f10f84c6885acab2a9d2688bd",
             "weather": {
                 "temp_max": -4.4,
                 "temp_min": -12.4,
@@ -1255,6 +1289,7 @@
             "session_date": "2026-03-15",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "8216d8052be91955f2b8258524a883f98daf627af4f7b1fb41f08cbe8cb39fb4",
             "weather": null,
             "fastest_lap": "00:38.655",
             "average_lap": "00:40.336",
@@ -1296,6 +1331,7 @@
             "session_date": "2026-03-29",
             "kart": "13 Ag",
             "has_video": true,
+            "video_key": "63226cfff4c516002a2438a246312b5d206979a5d92493629d03506f209a2c6f",
             "weather": {
                 "temp_max": 16.8,
                 "temp_min": 1.1,
@@ -1331,6 +1367,7 @@
             "session_date": "2025-10-11",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "6fc2e33868d7ba280683d483c5faa3a971b6f3ee265fdeef7424a3b780a1bdfe",
             "weather": null,
             "fastest_lap": "00:27.118",
             "average_lap": "00:30.136",
@@ -1380,6 +1417,7 @@
             "session_date": "2024-07-06",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "328487aeccf1cc26714e7a5b0d11ee956754b2f1ff2a2a09c5be1b328840b096",
             "weather": {
                 "temp_max": 23.4,
                 "temp_min": 11.5,
@@ -1413,6 +1451,7 @@
             "session_date": "2026-01-02",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "4d9316ae54225b58b47904938f23995daa0844122e3ba291a54d034bab62b513",
             "weather": {
                 "temp_max": 0.8,
                 "temp_min": -1.7,
@@ -1446,6 +1485,7 @@
             "session_date": "2026-01-04",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "d6fb014bcef711217197c8962c7251e25058842c6a57aa20268154de802a99c6",
             "weather": {
                 "temp_max": -1.9,
                 "temp_min": -5.7,
@@ -1484,6 +1524,7 @@
             "session_date": "2025-10-11",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "e16c2f32e351f76eb52db70229ea7308001323ab65ab7bd74f68ec1dbbabc6f8",
             "weather": null,
             "fastest_lap": "00:18.534",
             "average_lap": "00:19.400",
@@ -1549,6 +1590,7 @@
             "session_date": "2026-03-15",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "d19329c4ddba71f6ff3f9ad60a5303105ef036245ef60a6f3d87f036e928d519",
             "weather": null,
             "fastest_lap": "00:38.614",
             "average_lap": "00:40.268",
@@ -1591,6 +1633,7 @@
             "session_date": "2024-09-08",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "3b49da3a86de5a0c74231a4a92c55f676e9c1422288348d2f9674e63f26c40f5",
             "weather": null,
             "fastest_lap": "00:47.300",
             "average_lap": "00:49.325",
@@ -1623,6 +1666,7 @@
             "session_date": "2024-07-16",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "c197bfc2f54d4773a1a2e4825b92f279fa7970cb3f69ed3941a6c63a1ccbd3de",
             "weather": {
                 "temp_max": 28.8,
                 "temp_min": 16.2,
@@ -1659,6 +1703,7 @@
             "session_date": "2026-08-09",
             "kart": "",
             "has_video": true,
+            "video_key": "3e0b9ded611b7e5b27edfa72ca4a1040761ceb4041da29654e3399ae96edb37e",
             "weather": {
                 "temp_max": 21.9,
                 "temp_min": 10.1,
@@ -1698,6 +1743,7 @@
             "session_date": "2026-04-10",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "fe735da9808d46b53f9d3c7358263ea54b2cdfe9e3eee29f909ac4d153e81ac6",
             "weather": {
                 "temp_max": 9.9,
                 "temp_min": -1.4,
@@ -1737,6 +1783,7 @@
             "session_date": "2026-03-29",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "8c1692313551f22263d95d4bfa1bb1649abb37b5750b4d7d436b6633bdddb2c8",
             "weather": {
                 "temp_max": 16.8,
                 "temp_min": 1.1,
@@ -1772,6 +1819,7 @@
             "session_date": "2026-03-29",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "15e449816eef4dd00166d7cbab65c82283b8d14ac0f2f102ff2417b83d900474",
             "weather": {
                 "temp_max": 16.8,
                 "temp_min": 1.1,
@@ -1807,6 +1855,7 @@
             "session_date": "2026-07-11",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "1f94604029fa92aeb389e48765abf9bf41c8d131e9b44483a9bfd55103746996",
             "weather": {
                 "temp_max": 17.4,
                 "temp_min": 10.7,
@@ -1846,6 +1895,7 @@
             "session_date": "2024-09-08",
             "kart": "13 Ag",
             "has_video": true,
+            "video_key": "ac2b65b73b16f9754c9ec33942d15fc7045fe465efdc311cb4f179ff0cbbeb06",
             "weather": {
                 "temp_max": 24.3,
                 "temp_min": 13.8,
@@ -1884,6 +1934,7 @@
             "session_date": "2025-05-28",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "7e04cfece9fc3e4c41f9aed88905bb97fdf8979dc956ab010f4b57683be7395d",
             "weather": {
                 "temp_max": 20.2,
                 "temp_min": 11.6,
@@ -1927,6 +1978,7 @@
             "session_date": "2026-08-09",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "f5cd6da021f5f9f394b18cfcdaba8ab23593f09f0780b495d7233566a29c8bb0",
             "weather": null,
             "fastest_lap": "00:49.478",
             "average_lap": "00:51.365",
@@ -1956,6 +2008,7 @@
             "session_date": "2024-07-06",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "885c937a4dfdb8dbbd24575f67e57f28e8f0addf3f262256205af5983e97aa99",
             "weather": {
                 "temp_max": 23.4,
                 "temp_min": 11.5,
@@ -1989,6 +2042,7 @@
             "session_date": "2025-07-13",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "551eeb9a367388a43dc1dc58ac825a566ecef7001f9ce974645783ce3d1ecf31",
             "weather": {
                 "temp_max": 24.4,
                 "temp_min": 13.1,
@@ -2023,6 +2077,7 @@
             "session_date": "2026-01-04",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "6b0140ddca7c1a9a7211b3d1b1c0f8edb11db6662faa884552ebc3855c24e1bb",
             "weather": {
                 "temp_max": -1.9,
                 "temp_min": -5.7,
@@ -2060,6 +2115,7 @@
             "session_date": "2026-06-06",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "f89cb8ccf327f950608de4e92c2541aa12538ea9bd598f284121c71e68b46a58",
             "weather": {
                 "temp_max": 17.8,
                 "temp_min": 12.2,
@@ -2092,6 +2148,7 @@
             "session_date": "2026-04-18",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "1346ebfefff9267811a2d339cf7cfd153c2111a7a0104349cf6e9caa2b746f54",
             "weather": {
                 "temp_max": 16.3,
                 "temp_min": 3.9,
@@ -2132,6 +2189,7 @@
             "session_date": "2026-03-15",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "81f35ca6915068cf01db96fb2be9fd76e038439fe46975e89406fcc559d2687d",
             "weather": null,
             "fastest_lap": "00:38.701",
             "average_lap": "00:40.396",
@@ -2173,6 +2231,7 @@
             "session_date": "2025-05-28",
             "kart": "",
             "has_video": true,
+            "video_key": "39e8c8980a5f1661d129734a700fe7c78283cba5dd0ab470f1d7ca1904be0d07",
             "weather": null,
             "fastest_lap": "00:22.840",
             "average_lap": "00:23.530",
@@ -2207,6 +2266,7 @@
             "session_date": "2026-06-27",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "b793682011c03b9fff1f4b63e6186a71c8cb544fa06b8e7e379e0df6d1087f0c",
             "weather": null,
             "fastest_lap": "01:11.334",
             "average_lap": "01:13.148",
@@ -2238,6 +2298,7 @@
             "session_date": "2026-04-03",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "d9a7e3004de2d489e4455c2f2f63dca27675457793c3bb235463b9c446ae4679",
             "weather": null,
             "fastest_lap": "00:38.437",
             "average_lap": "00:39.504",
@@ -2273,6 +2334,7 @@
             "session_date": "2026-02-08",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "cfe568ec9ef2609d31b0ebf2c2a63005864902819db96f9369f10c1f5b726fd9",
             "weather": {
                 "temp_max": -4.4,
                 "temp_min": -12.4,
@@ -2303,6 +2365,7 @@
             "session_date": "2026-04-10",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "cf60e61f6fa27c125dda0b9fc06822a4e625f618fd65dead8a0656c7ebe34d02",
             "weather": {
                 "temp_max": 9.9,
                 "temp_min": -1.4,
@@ -2342,6 +2405,7 @@
             "session_date": "2026-04-10",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "e4e108cd374ca9624ce0dd04e6e0bc6086a7e6844ad5f10359c110d626ac8b86",
             "weather": null,
             "fastest_lap": "00:44.055",
             "average_lap": "00:45.272",
@@ -2375,6 +2439,7 @@
             "session_date": "2024-04-27",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "cb78b933736025c101c47621e287d9b38bf82f6061fd55cd876d127d38619f49",
             "weather": {
                 "temp_max": 16.5,
                 "temp_min": 5.0,
@@ -2410,6 +2475,7 @@
             "session_date": "2025-04-25",
             "kart": "13 Ag",
             "has_video": true,
+            "video_key": "b4659789fff3994989db091c70e43311c94bad0f16a5a53948aeb47ec5a4208c",
             "weather": {
                 "temp_max": 12.2,
                 "temp_min": 2.6,
@@ -2445,6 +2511,7 @@
             "session_date": "2026-05-01",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "8700bad1d961d3e6a7507890f027dbab83f007beccc349a0aecb9756ddb73424",
             "weather": {
                 "temp_max": 15.2,
                 "temp_min": 5.6,
@@ -2482,6 +2549,7 @@
             "session_date": "2026-01-02",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "5766aed46e70e178fea08d095e0c810e7f2eecb9f43e672fcf333001aa6ce30d",
             "weather": {
                 "temp_max": 0.8,
                 "temp_min": -1.7,
@@ -2515,6 +2583,7 @@
             "session_date": "2024-07-06",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "5ce5b62f75f1608f7c36fa9a5a2acc664ac0d8530d1b369d17d2dbb9e83632a2",
             "weather": {
                 "temp_max": 23.4,
                 "temp_min": 11.5,
@@ -2548,6 +2617,7 @@
             "session_date": "2024-06-20",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "56d2ff73fb8eb4d2e2b93dd4ab3a2f4ee9d5b94e4e5cb4b7f4664e9a110c1368",
             "weather": null,
             "fastest_lap": "00:43.333",
             "average_lap": "00:43.672",
@@ -2577,6 +2647,7 @@
             "session_date": "2024-04-27",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "cc6b36923253d75a7bc89f9b6574c9434456247061cc32c355ab98d54f6513b7",
             "weather": {
                 "temp_max": 16.5,
                 "temp_min": 5.0,
@@ -2612,6 +2683,7 @@
             "session_date": "2026-04-10",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "870c3a866b8fe8f3ada4e807f7aeaf4c1630b1115dde3f472dc820b9cf78f4a5",
             "weather": {
                 "temp_max": 9.9,
                 "temp_min": -1.4,
@@ -2651,6 +2723,7 @@
             "session_date": "2024-07-06",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "3b4917166b939650fc4977cf2de5631c6462760f0025306829376cef13794626",
             "weather": {
                 "temp_max": 23.4,
                 "temp_min": 11.5,
@@ -2684,6 +2757,7 @@
             "session_date": "2025-11-09",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "8d057095e21bb38e1637212eb0d3904ca60309e58ee055b712142c758b4a986a",
             "weather": {
                 "temp_max": 5.5,
                 "temp_min": 3.7,
@@ -2715,6 +2789,7 @@
             "session_date": "2026-02-20",
             "kart": "13 Ag",
             "has_video": true,
+            "video_key": "fcaccaf5533d8e9c558dc52ee53fad91385e41e7087cd89a78084cfcb28fd2ca",
             "weather": {
                 "temp_max": -3.2,
                 "temp_min": -11.8,
@@ -2744,6 +2819,7 @@
             "session_date": "2024-06-26",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "ca7c98054f5491341c84d5d7acc339edab6e3b171dd7612aa83b530ca1699d81",
             "weather": {
                 "temp_max": 23.5,
                 "temp_min": 14.9,
@@ -2787,6 +2863,7 @@
             "session_date": "2025-07-13",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "20f23f6037d4fde52b6deaf399b13dbc2eebeaaa61968e6e15f24be6e3888d20",
             "weather": {
                 "temp_max": 24.4,
                 "temp_min": 13.1,
@@ -2821,6 +2898,7 @@
             "session_date": "2026-01-04",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "a401dab27e496baa5dea353d9ab485210ec9c9f23fa66d8aae62a5166c1d6285",
             "weather": {
                 "temp_max": -1.9,
                 "temp_min": -5.7,
@@ -2857,6 +2935,7 @@
             "session_date": "2024-09-08",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "82c7a7696d58a6eae65e8b25d6db9bb19654613c2a3007af2e98d8bf2599c340",
             "weather": {
                 "temp_max": 24.3,
                 "temp_min": 13.8,
@@ -2895,6 +2974,7 @@
             "session_date": "2025-11-09",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "fbac9d563b54770fedc3749facdfa1f5005e0489031c19953b32cb50dab2096f",
             "weather": {
                 "temp_max": 5.5,
                 "temp_min": 3.7,
@@ -2925,6 +3005,7 @@
             "session_date": "2026-04-30",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "76bed5883ecd0ee7451d98ea5c35fb59782dab792e9be1a4bd79035a755a7bac",
             "weather": {
                 "temp_max": 9.2,
                 "temp_min": -2.2,
@@ -2964,6 +3045,7 @@
             "session_date": "2024-06-26",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "b1d665fa13a0b5c38bd1c2c16e8c1992c66f0d231bce8518e754c1a0495afe9f",
             "weather": null,
             "fastest_lap": "00:25.733",
             "average_lap": "00:28.274",
@@ -3000,6 +3082,7 @@
             "session_date": "2025-05-23",
             "kart": "",
             "has_video": true,
+            "video_key": "552099fe2b277cdcfb26caba7cabcbd4458d484ae62182aeaf79a0ed1aa17109",
             "weather": null,
             "fastest_lap": "00:56.220",
             "average_lap": "00:57.584",
@@ -3028,6 +3111,7 @@
             "session_date": "2024-07-29",
             "kart": "",
             "has_video": true,
+            "video_key": "3bde6ff7a755499da9454a0c67ad078d0db510e9998a61cf83779ce59991c582",
             "weather": null,
             "fastest_lap": "00:59.532",
             "average_lap": "01:02.406",
@@ -3054,6 +3138,7 @@
             "session_date": "2025-05-23",
             "kart": "",
             "has_video": true,
+            "video_key": "552099fe2b277cdcfb26caba7cabcbd4458d484ae62182aeaf79a0ed1aa17109",
             "weather": null,
             "fastest_lap": "00:56.220",
             "average_lap": "00:57.584",
@@ -3082,6 +3167,7 @@
             "session_date": "2026-06-07",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "315e1ace587c14812ddaf40fbf44d9b22170653cf27134607b1763010f37cf27",
             "weather": {
                 "temp_max": 22.4,
                 "temp_min": 11.2,
@@ -3116,6 +3202,7 @@
             "session_date": "2026-01-04",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "f3b118ac83ee175b0d6464f846f171e28c6654c26ebf9903cdfd65f2d6bceb67",
             "weather": {
                 "temp_max": -1.9,
                 "temp_min": -5.7,
@@ -3150,6 +3237,7 @@
             "session_date": "2024-05-07",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "50a94befcaab9a116f0fb5b52d28e3674a6066ad380b1309a3bad9c58df78769",
             "weather": {
                 "temp_max": 23.8,
                 "temp_min": 12.9,
@@ -3186,6 +3274,7 @@
             "session_date": "2024-06-18",
             "kart": "",
             "has_video": true,
+            "video_key": "5aa5ea2e79927fbe03f7c5db4e280320573f0efa75411db0a6a170c1dd0e8ac1",
             "weather": null,
             "fastest_lap": "00:57.748",
             "average_lap": "00:58.479",
@@ -3213,6 +3302,7 @@
             "session_date": "2026-06-07",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "0602e344f0e56ce2829002e33c5a738eb181398fb7276551bc72f312755aa8cd",
             "weather": {
                 "temp_max": 22.4,
                 "temp_min": 11.2,
@@ -3247,6 +3337,7 @@
             "session_date": "2025-10-11",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "541dff51300d8a079bc48736852b5b3d4c6c88c2cfce75557b28ef8a9e0f01bf",
             "weather": null,
             "fastest_lap": "00:26.124",
             "average_lap": "00:28.265",
@@ -3297,6 +3388,7 @@
             "session_date": "2024-04-27",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "43daecff80b3629915c6b92d0c0d9bba44ba425db2bda4b9800c6e95938ea195",
             "weather": {
                 "temp_max": 16.5,
                 "temp_min": 5.0,
@@ -3332,6 +3424,7 @@
             "session_date": "2026-04-01",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "b9f6dcbdbded86d4d8145567121e304627d1f00a42683c04f01a611a1e5cb935",
             "weather": {
                 "temp_max": 13.1,
                 "temp_min": 3.2,
@@ -3370,6 +3463,7 @@
             "session_date": "2026-04-10",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "b3fa2e0feb299b9d6ce3efa9fcdfbee4de5ce4a09bfda126afef7de8713d44ad",
             "weather": {
                 "temp_max": 9.9,
                 "temp_min": -1.4,
@@ -3408,6 +3502,7 @@
             "session_date": "2026-10-04",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "5c4fa3bd11e88803076961a569c749c1b6545e3011e37388a3132488ac5c9b9f",
             "weather": {
                 "temp_max": 14.9,
                 "temp_min": 9.8,
@@ -3446,6 +3541,7 @@
             "session_date": "2025-07-13",
             "kart": "",
             "has_video": true,
+            "video_key": "86e457261e44d1510d3bf5a5abe802f134a4e71a486ca194e056dde9a4a02b3f",
             "weather": {
                 "temp_max": 24.4,
                 "temp_min": 13.1,
@@ -3481,6 +3577,7 @@
             "session_date": "2025-07-17",
             "kart": "13 Ag",
             "has_video": true,
+            "video_key": "62f6a320a6318d9b6705ffdfe0565c510b2187e5a0c2d2bd9c008fa1f54b88b8",
             "weather": {
                 "temp_max": 28.3,
                 "temp_min": 16.1,
@@ -3515,6 +3612,7 @@
             "session_date": "2026-02-21",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "307ed63fc4d79467c1fbfe411a10f8d91a516b48976c37890520eb0a1e2bed42",
             "weather": null,
             "fastest_lap": "00:28.790",
             "average_lap": "00:30.082",
@@ -3550,6 +3648,7 @@
             "session_date": "2025-11-09",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "e2a68a1f32806cc270cee72d75980450e6a72009b4d0f9b0e0b8348681363474",
             "weather": {
                 "temp_max": 5.5,
                 "temp_min": 3.7,
@@ -3581,6 +3680,7 @@
             "session_date": "2024-09-08",
             "kart": "13 Ag",
             "has_video": true,
+            "video_key": "5b39acca726f91f16886efb108d0376e1f7eff6a74be8cf7ab52ae451683df52",
             "weather": {
                 "temp_max": 24.3,
                 "temp_min": 13.8,
@@ -3618,6 +3718,7 @@
             "session_date": "2026-06-07",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "8ed45ef281f51b907a3093022bfb3fad75456f773ff2a8ccee73df69ce5ee7ac",
             "weather": {
                 "temp_max": 22.4,
                 "temp_min": 11.2,
@@ -3652,6 +3753,7 @@
             "session_date": "2026-01-02",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "b721ed90e2071e107dea212f4829eef4a11cde3724b04dd0054927c4783092fd",
             "weather": {
                 "temp_max": 0.8,
                 "temp_min": -1.7,
@@ -3683,6 +3785,7 @@
             "session_date": "2025-05-23",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "9209c5de07700785a80355546ec14c235adc5c74cadc42231642594d9a5ec789",
             "weather": null,
             "fastest_lap": "00:40.573",
             "average_lap": "00:41.561",
@@ -3714,6 +3817,7 @@
             "session_date": "2026-04-10",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "16a524ddeff3f19b801f84b9fc033c6acb4fb1011875cff7ed60327334ac7d93",
             "weather": {
                 "temp_max": 9.9,
                 "temp_min": -1.4,
@@ -3753,6 +3857,7 @@
             "session_date": "2026-07-17",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "204fb301b48720da2eaa72eb1a6239449f2d80a552f7aeda6184d4d72a0343fa",
             "weather": null,
             "fastest_lap": null,
             "average_lap": null,
@@ -3772,6 +3877,7 @@
             "session_date": "2026-08-21",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "2a6532dde8f0623065b03d6cd3599ba5f4beb0c4476d685adb4bf887bd338982",
             "weather": null,
             "fastest_lap": "00:52.194",
             "average_lap": "00:54.575",
@@ -3805,6 +3911,7 @@
             "session_date": "2026-05-01",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "4ca68c2289fb3c7bbabe4bdb97a97ea193895d8f007a8a44b28abe11790fad21",
             "weather": {
                 "temp_max": 15.2,
                 "temp_min": 5.6,
@@ -3844,6 +3951,7 @@
             "session_date": "2025-07-17",
             "kart": "13 Ag",
             "has_video": true,
+            "video_key": "05e45d9f7d1def65ba14bebbdb3c61d49d602e1c95611711fb860e31f012493a",
             "weather": {
                 "temp_max": 28.3,
                 "temp_min": 16.1,
@@ -3878,6 +3986,7 @@
             "session_date": "2024-09-08",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "7b1a9d0010f751de5a1b6ac7bbad21289b8e3203940a0c8c1ebefdbf00641930",
             "weather": {
                 "temp_max": 24.3,
                 "temp_min": 13.8,
@@ -3915,6 +4024,7 @@
             "session_date": "2024-07-06",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "ee864b3d0fc4b517302f33910eb1f1866fe57c7b82b1e78b00649e07a63bbad5",
             "weather": {
                 "temp_max": 23.4,
                 "temp_min": 11.5,
@@ -3948,6 +4058,7 @@
             "session_date": "2026-02-08",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "1bfedf08ef03937539954c99dabb8240106ff28864eba023073ad5a0232f0f3f",
             "weather": {
                 "temp_max": -4.4,
                 "temp_min": -12.4,
@@ -3980,6 +4091,7 @@
             "session_date": "2026-06-24",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "c7eef64475f97d2ff4181529303000af3f16e5f8ebf6b95bd87d36467185d8ae",
             "weather": {
                 "temp_max": 20.2,
                 "temp_min": 11.3,
@@ -4041,6 +4153,7 @@
             "session_date": "2026-03-29",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "5ed6214a2a0f6af2e35605642b6c88531fca09482895bada190ef101a8c97786",
             "weather": {
                 "temp_max": 16.8,
                 "temp_min": 1.1,
@@ -4076,6 +4189,7 @@
             "session_date": "2026-01-02",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "b3ad9768fae1cd59b3615a0a4bf24c8dd464954487145046cf1698530f36bf23",
             "weather": {
                 "temp_max": 0.8,
                 "temp_min": -1.7,
@@ -4109,6 +4223,7 @@
             "session_date": "2026-03-29",
             "kart": "9 Ag",
             "has_video": false,
+            "video_key": null,
             "weather": {
                 "temp_max": 16.8,
                 "temp_min": 1.1,
@@ -4144,6 +4259,7 @@
             "session_date": "2024-06-23",
             "kart": "",
             "has_video": true,
+            "video_key": "9b5e07b25aa0575a6a9bcc33dcf0a9b25dd5ff00c48d7df5cbe04738d91853df",
             "weather": null,
             "fastest_lap": "00:58.777",
             "average_lap": "01:03.443",
@@ -4170,6 +4286,7 @@
             "session_date": "2024-06-04",
             "kart": "9 Ag",
             "has_video": true,
+            "video_key": "25cfe7bba0976ef68e26676fcef80550f997ff1026d53f82df552dab087cc311",
             "weather": null,
             "fastest_lap": "01:02.505",
             "average_lap": "01:04.998",

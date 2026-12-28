@@ -74,6 +74,15 @@
     }
     .form-group input:focus { outline: none; border-color: #0A84FF; }
 
+    .import-row, .laps-head { display: flex; flex-wrap: wrap; gap: 8px; }
+    .import-row input { min-width: 0; flex: 1 1 240px; }
+    .form-group, .form-group input { min-width: 0; }
+    .import-note { font-size: 12px; line-height: 1.5; color: #b7bac2; }
+    .import-note:empty, #fastest-lap:empty { display: none; }
+    #video-warning, #video-warning a { color: #ffc15c; }
+    #fastest-lap { margin-bottom: 12px; color: #a4eac5; font: 13px monospace; }
+    #fastest-lap.warning { color: #ffc15c; }
+
     /* ── Laps ── */
     .laps-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .laps-head h3 { margin-bottom: 0; }
@@ -215,6 +224,14 @@
     .champ-empty { color: rgba(255,255,255,0.3); font-size: 12px; padding: 10px 2px; }
 
     @media (max-width: 600px) {
+      .admin-bar, .tabs, .actions-right { flex-wrap: wrap; }
+      .admin-bar { padding: 10px 12px; gap: 6px; }
+      .token-chip { padding: 5px 8px; }
+      .wrap { padding: 16px 10px 100px; }
+      .form-section, .form-actions { padding: 12px; }
+      .actions-right, .status-msg { max-width: 100%; }
+      .status-msg { white-space: normal; }
+      .import-row input { flex-basis: 100%; }
       .form-grid { grid-template-columns: 1fr; }
       .laps-grid  { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
       .session-row { flex-wrap: wrap; }
@@ -259,21 +276,50 @@
     <form id="session-form" onsubmit="handlePublish(event)">
 
       <div class="form-section">
+        <h3>Import from YouTube</h3>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="video_url">YouTube URL</label>
+            <div class="import-row">
+              <input type="url" id="video_url" placeholder="Paste a YouTube link to fill in this session" autocomplete="off">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="importYouTube()">Fetch details</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleDescImport()">Paste details</button>
+            </div>
+            <div id="import-status" class="import-note" role="status"></div>
+            <div id="video-warning" class="import-note" role="alert"></div>
+          </div>
+          <div class="bulk-box full hidden" id="desc-box">
+            <label for="desc-text" class="import-note">Paste the title on the first line, the description, or both. Include lap chapters if available.</label>
+            <textarea id="desc-text" placeholder="Title and description…"></textarea>
+            <div style="display:flex;gap:6px;margin-top:8px">
+              <button type="button" class="btn btn-primary btn-sm" onclick="processDescImport()">Import details</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="hideDescImport()">Cancel</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="video_start_time">Onboard start (MM:SS)</label>
+            <input type="text" id="video_start_time" placeholder="First lap timestamp" pattern="[0-9]{1,2}:[0-5][0-9]">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
         <h3>Driver &amp; Date</h3>
         <div class="form-grid">
           <div class="form-group">
-            <label>Driver Name</label>
+            <label for="driver">Driver Name</label>
             <input type="text" id="driver" required placeholder="e.g. Povilas L." list="driver-options" autocomplete="off">
             <datalist id="driver-options"></datalist>
           </div>
           <div class="form-group">
-            <label>Date</label>
+            <label for="session_date">Date</label>
             <input type="date" id="session_date" required>
           </div>
           <div class="form-group">
-            <label>Kart</label>
+            <label for="kart">Kart</label>
             <input type="text" id="kart" placeholder="e.g. 7 or 9 Ag" list="kart-options" autocomplete="off">
             <datalist id="kart-options"></datalist>
+            <div id="kart-hint" class="import-note"></div>
           </div>
         </div>
       </div>
@@ -282,44 +328,18 @@
         <h3>Track</h3>
         <div class="form-grid">
           <div class="form-group">
-            <label>Track Name</label>
+            <label for="track_name">Track Name</label>
             <input type="text" id="track_name" required placeholder="Speedway" list="track-options" autocomplete="off">
             <datalist id="track-options"></datalist>
           </div>
           <div class="form-group">
-            <label>Configuration</label>
-            <input type="text" id="track_config" required placeholder="Summer" list="config-options" autocomplete="off">
+            <label for="track_config">Configuration</label>
+            <input type="text" id="track_config" required placeholder="Choose a layout" list="config-options" autocomplete="off">
             <datalist id="config-options"></datalist>
           </div>
           <div class="form-group full">
-            <label>Google Maps Link</label>
+            <label for="maps_link">Google Maps Link</label>
             <input type="url" id="maps_link" placeholder="https://maps.app.goo.gl/…">
-          </div>
-        </div>
-      </div>
-
-      <div class="form-section">
-        <h3>Video</h3>
-        <div class="form-grid">
-          <div class="form-group full">
-            <label>YouTube URL</label>
-            <div style="display:flex;gap:6px;align-items:center">
-              <input type="url" id="video_url" placeholder="https://youtu.be/…" style="flex:1" onblur="importYouTube()">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleDescImport()">📋 Import</button>
-            </div>
-          </div>
-          <div class="form-group">
-            <label>Onboard Start Time (MM:SS)</label>
-            <input type="text" id="video_start_time" placeholder="01:14" pattern="[0-9]{1,2}:[0-9]{2}">
-          </div>
-        </div>
-
-        <div class="bulk-box hidden" id="desc-box" style="margin-top:10px">
-          <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:6px">Paste the YouTube description — imports driver, track, maps link, laps &amp; start time</div>
-          <textarea id="desc-text" placeholder="Paste full YouTube description here…"></textarea>
-          <div style="display:flex;gap:6px;margin-top:8px">
-            <button type="button" class="btn btn-primary btn-sm"   onclick="processDescImport()">Import</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="hideDescImport()">Cancel</button>
           </div>
         </div>
       </div>
@@ -333,6 +353,7 @@
           </div>
         </div>
 
+        <div id="fastest-lap" role="status"></div>
         <div class="bulk-box hidden" id="bulk-box">
           <textarea id="bulk-text" placeholder="Paste lap times, one per line&#10;e.g. 00:45.123 or 45.123"></textarea>
           <div style="display:flex;gap:6px;margin-top:8px">
@@ -519,7 +540,7 @@
     <p>
       Create a free key in <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>:
       enable the <strong>YouTube Data API v3</strong>, create an API key, optionally restrict it to this site.
-      Allows auto-filling all fields from the YouTube URL.
+      A key lets the form read lap chapters from the description. Without a key, paste the description yourself.
     </p>
     <input type="password" class="modal-input" id="yt-key-input"
       placeholder="AIza…" autocomplete="off">
@@ -534,6 +555,7 @@
   </div>
 </div>
 
-<script src="js/admin.js"></script>
+<script src="js/session-import.js?v=1"></script>
+<script src="js/admin.js?v=2"></script>
 </body>
 </html>

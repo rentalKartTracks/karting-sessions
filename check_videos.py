@@ -10,30 +10,17 @@ Also called by:  .github/workflows/check-videos.yml  (daily cron)
 """
 
 import json
-import re
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
 
+from youtube_id import extract_youtube_id
+
 SESSIONS_DIR = Path("sessions")
 SKIP_FILES   = {"sessions-list.json", "tracks-list.json", "tracks-manual.json"}
 REQUEST_DELAY = 0.4   # seconds between requests — be polite to YouTube
 TIMEOUT       = 10    # seconds per request
-
-
-def extract_youtube_id(url: str) -> str | None:
-    if not url:
-        return None
-    patterns = [
-        r"youtu\.be/([A-Za-z0-9_-]{11})",
-        r"youtube\.com/(?:.*[?&]v=|embed/)([A-Za-z0-9_-]{11})",
-    ]
-    for pattern in patterns:
-        m = re.search(pattern, url)
-        if m:
-            return m.group(1)
-    return None
 
 
 def check_oembed(video_id: str) -> bool | None:

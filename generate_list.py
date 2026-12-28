@@ -7,6 +7,8 @@ from datetime import timedelta
 from pathlib import Path
 from typing import Optional, Dict, List, Any
 
+from youtube_id import video_key
+
 # --- Configuration ---
 SESSIONS_DIR = Path("sessions")
 OUTPUT_FILE = SESSIONS_DIR / "sessions-list.json"
@@ -426,6 +428,7 @@ def process_session_file(filepath: Path) -> Optional[Dict[str, Any]]:
         "session_date": session_date,
         "kart": session_data.get("kart"),
         "has_video": bool(session_data.get("video_url", "").strip()),
+        "video_key": video_key(session_data.get("video_url")),
         "weather": weather,
 
         # Display strings
