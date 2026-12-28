@@ -1015,7 +1015,13 @@
             "kart": "9 Ag",
             "has_video": true,
             "video_key": "3bfb154e2557307d4881554e4de25282ea517f2edb0f0694d9ccbdad26816c79",
-            "weather": null,
+            "weather": {
+                "temp_max": 24.4,
+                "temp_min": 13.1,
+                "wind_kmh": 8.4,
+                "rain_mm": 0.5,
+                "condition": "Light drizzle"
+            },
             "fastest_lap": "01:04.570",
             "average_lap": "01:05.277",
             "fastest_lap_s": 64.57,
@@ -1902,7 +1908,13 @@
             "kart": "13 Ag",
             "has_video": true,
             "video_key": "ac2b65b73b16f9754c9ec33942d15fc7045fe465efdc311cb4f179ff0cbbeb06",
-            "weather": null,
+            "weather": {
+                "temp_max": 24.3,
+                "temp_min": 13.8,
+                "wind_kmh": 15.1,
+                "rain_mm": 0.0,
+                "condition": "Partly cloudy"
+            },
             "fastest_lap": "00:45.330",
             "average_lap": "00:46.381",
             "fastest_lap_s": 45.33,
@@ -2764,7 +2776,13 @@
             "kart": "9 Ag",
             "has_video": true,
             "video_key": "8d057095e21bb38e1637212eb0d3904ca60309e58ee055b712142c758b4a986a",
-            "weather": null,
+            "weather": {
+                "temp_max": 5.5,
+                "temp_min": 3.7,
+                "wind_kmh": 10.5,
+                "rain_mm": 0.0,
+                "condition": "Overcast"
+            },
             "fastest_lap": "01:26.116",
             "average_lap": "01:31.214",
             "fastest_lap_s": 86.116,
@@ -3548,7 +3566,13 @@
             "kart": "",
             "has_video": true,
             "video_key": "86e457261e44d1510d3bf5a5abe802f134a4e71a486ca194e056dde9a4a02b3f",
-            "weather": null,
+            "weather": {
+                "temp_max": 24.4,
+                "temp_min": 13.1,
+                "wind_kmh": 8.4,
+                "rain_mm": 0.5,
+                "condition": "Light drizzle"
+            },
             "fastest_lap": "01:04.500",
             "average_lap": "01:06.284",
             "fastest_lap_s": 64.5,

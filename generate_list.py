@@ -354,7 +354,23 @@ def format_seconds_to_time(seconds: Optional[float]) -> Optional[str]:
     return f"{minutes:02d}:{remaining_seconds:06.3f}"
 
 
-def process_session_file(filepath: Path) -> Optional[Dict[str, Any]]:
+def previous_weather() -> Dict:
+    """Reuse complete historical observations by circuit and date across uploads."""
+    try:
+        index = json.loads(OUTPUT_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    cached = {}
+    fields = ("temp_max", "temp_min", "wind_kmh", "rain_mm", "condition")
+    for row in index.get("sessions", []):
+        track = row.get("track")
+        weather = row.get("weather")
+        if isinstance(track, dict) and isinstance(weather, dict) and all(weather.get(k) is not None for k in fields):
+            cached[(track.get("name"), row.get("session_date"))] = weather
+    return cached
+
+
+def process_session_file(filepath: Path, weather_cache: Optional[Dict] = None) -> Optional[Dict[str, Any]]:
     """
     Reads a session file and calculates summary metrics.
     """
@@ -410,16 +426,23 @@ def process_session_file(filepath: Path) -> Optional[Dict[str, Any]]:
     # Fetch weather only for outdoor tracks with a valid date
     weather = None
     if static_info.get("outdoor") and session_date:
-        print(f"  [weather] fetching for {track_name} on {session_date}…")
-        w = fetch_weather(static_info["lat"], static_info["lng"], session_date)
-        if w:
-            weather = {
-                "temp_max": w["temp_max"],
-                "temp_min": w["temp_min"],
-                "wind_kmh": w["wind_kmh"],
-                "rain_mm": w["rain_mm"],
-                "condition": wmo_to_description(w["wmo_code"]),
-            }
+        key = (track_name, session_date)
+        if weather_cache is None:
+            weather_cache = {}
+        if key not in weather_cache:
+            print(f"  [weather] fetching for {track_name} on {session_date}…")
+            w = fetch_weather(static_info["lat"], static_info["lng"], session_date)
+            if w and all(value is not None for value in w.values()):
+                weather = {
+                    "temp_max": w["temp_max"],
+                    "temp_min": w["temp_min"],
+                    "wind_kmh": w["wind_kmh"],
+                    "rain_mm": w["rain_mm"],
+                    "condition": wmo_to_description(w["wmo_code"]),
+                }
+            # A failed request is retried on the next run, not once per driver.
+            weather_cache[key] = weather
+        weather = weather_cache[key]
 
     summary = {
         "id": session_id,
@@ -495,6 +518,7 @@ def generate_sessions_list() -> None:
         except (json.JSONDecodeError, OSError):
             pass
 
+    weather_cache = previous_weather()
     all_sessions_summary: List[Dict[str, Any]] = []
     tracks_aggregation: Dict[str, Any] = {}
 
@@ -504,7 +528,7 @@ def generate_sessions_list() -> None:
             if filepath.name in NON_SESSION_FILES:
                 continue
 
-            summary = process_session_file(filepath)
+            summary = process_session_file(filepath, weather_cache)
             if summary:
                 all_sessions_summary.append(summary)
 
